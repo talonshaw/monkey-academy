@@ -1,0 +1,88 @@
+/* 全屏奖励动画 */
+  /* ================== 全屏奖励动画 ================== */
+  .reward-fx{
+    position:fixed;inset:0;z-index:46;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    visibility:hidden;pointer-events:none;
+  }
+  .reward-fx.show{visibility:visible;pointer-events:auto;cursor:pointer;}
+  .reward-fx::before{
+    content:'';position:absolute;inset:0;opacity:0;
+    background:radial-gradient(circle at 50% 44%,rgba(4,20,38,.52),rgba(3,14,30,.88));
+    backdrop-filter:blur(3px);
+  }
+  .reward-fx.show::before{animation:veilIn .3s ease-out forwards;}
+  @keyframes veilIn{to{opacity:1}}
+  .reward-stage{
+    position:relative;z-index:1;
+    display:flex;flex-direction:column;align-items:center;
+    opacity:0;transform:scale(.4) rotate(-12deg);}
+  .reward-stage > * + *{margin-top:14.04px;}
+  .reward-fx.show .reward-stage{animation:rewardPop .62s cubic-bezier(.2,1.5,.35,1) .05s forwards;}
+  .reward-fx.flying .reward-title,
+  .reward-fx.flying .reward-sub,
+  .reward-fx.flying .reward-ring{opacity:0;transition:opacity .3s ease .25s;}
+  @keyframes rewardPop{
+    0%{opacity:0;transform:scale(.4) rotate(-12deg);}
+    60%{opacity:1;transform:scale(1.08) rotate(2deg);}
+    100%{opacity:1;transform:scale(1) rotate(0);}
+  }
+  .reward-icon{position:relative;display:flex;align-items:center;justify-content:center;}
+  .reward-rays{
+    position:absolute;width:620px;height:620px;
+    border-radius:50%;opacity:0;pointer-events:none;
+    background:repeating-conic-gradient(from 0deg,rgba(255,214,61,.55) 0deg 6deg,rgba(255,214,61,0) 6deg 22deg);
+    -webkit-mask-image:radial-gradient(circle,rgba(0,0,0,1) 14%,rgba(0,0,0,.5) 44%,transparent 72%);
+    mask-image:radial-gradient(circle,rgba(0,0,0,1) 14%,rgba(0,0,0,.5) 44%,transparent 72%);
+    animation:raysSpin 9s linear infinite;
+  }
+  @keyframes raysSpin{to{transform:rotate(360deg);}}
+  .reward-ring{
+    position:absolute;width:330px;height:330px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(255,238,160,.95),rgba(255,196,60,.68) 46%,rgba(255,196,60,0) 72%);
+    animation:ringPulse 1s ease-in-out infinite alternate;
+  }
+  @keyframes ringPulse{from{transform:scale(.92);opacity:.75}to{transform:scale(1.07);opacity:1}}
+  .reward-emoji{
+    position:relative;line-height:1;font-size:200px;
+    filter:drop-shadow(0 12px 18px rgba(0,0,0,.35));
+  }
+  .reward-title{
+    font-size:64px;font-weight:900;color:#fff;letter-spacing:.04em;
+    text-shadow:0 4px 0 rgba(120,70,0,.6),0 10px 30px rgba(0,0,0,.8);
+  }
+  .reward-sub{
+    font-size:22px;font-weight:900;color:#ffe9a8;
+    background:rgba(0,0,0,.38);padding:.3em 1.1em;border-radius:999px;
+    text-shadow:0 2px 8px rgba(0,0,0,.55);
+  }
+  .reward-fx.rare .reward-ring{
+    background:radial-gradient(circle,rgba(255,245,180,.98),rgba(255,206,40,.78) 46%,rgba(255,206,40,0) 72%);
+  }
+  .reward-fx.rare .reward-rays{opacity:.92;}
+  .reward-fx.rare::before{
+    background:
+      radial-gradient(circle at 50% 44%,rgba(255,196,40,.26),rgba(255,196,40,0) 58%),
+      radial-gradient(circle at 50% 44%,rgba(56,28,4,.52),rgba(18,9,2,.93));
+  }
+  .reward-fx.rare .reward-title{
+    color:#fff6b8;
+    animation:rareGlow 1.1s ease-in-out infinite alternate;
+  }
+  @keyframes rareGlow{
+    from{text-shadow:0 4px 0 #a06a00,0 0 20px rgba(255,214,61,.55);}
+    to{text-shadow:0 4px 0 #c98a00,0 0 44px rgba(255,228,96,1);}
+  }
+  .reward-fx.flying .reward-rays{opacity:0;transition:opacity .25s ease;}
+  .rc{
+    position:absolute;left:50%;top:47%;z-index:2;pointer-events:none;
+    font-size:34px;
+    animation:rcFly var(--d,1.1s) ease-out forwards;
+  }
+  @keyframes rcFly{
+    0%{opacity:0;transform:translate(-50%,-50%) scale(.4);}
+    15%{opacity:1;}
+    100%{opacity:0;transform:translate(calc(-50% + var(--x,0px)),calc(-50% + var(--y,-216px))) scale(1) rotate(var(--r,0deg));}
+  }
+  .reward-fx.rare .rc{font-size:42px;}

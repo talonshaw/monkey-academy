@@ -1,0 +1,40 @@
+/* 宽屏双栏：舞台逻辑分辨率固定为 1920×1080，双栏布局始终生效。
+   选择器与基础样式同权重，靠本文件在后导入覆盖。 */
+.game{
+      display:grid;
+      grid-template-columns:minmax(0,1fr) minmax(340px,540px);
+      grid-template-rows:auto auto auto minmax(0,1fr) auto;
+      grid-template-areas:
+        "hud hud"
+        "timer timer"
+        "qboard qboard"
+        "arena pad"
+        "hint hint";
+      align-items:stretch;
+      column-gap:52px;
+      row-gap:11.88px;
+      max-width:1720px;
+    }
+    .hud{grid-area:hud;}
+    .timer{grid-area:timer;}
+    .qboard{grid-area:qboard;justify-self:center;width:900px;}
+    .arena{grid-area:arena;justify-content:space-evenly;padding:10.8px 0;}
+    .arena > * + *{margin-top:19.44px;}
+    .keypad{
+      grid-area:pad;width:100%;max-width:540px;
+      justify-self:center;align-self:center;justify-content:center;
+    }
+    .hint{grid-area:hint;}
+    .q{font-size:103.68px;}
+    .dbox{
+      width:124px;height:132px;
+      font-size:96px;
+    }
+    .krow{flex:none;}
+    .key{
+      height:auto;padding:18px 0;border-radius:18px;
+      font-size:52px;
+    }
+    .key.wide{grid-column:1/-1;padding:18px 0;}
+    .monkey-area{width:250px;height:250px;}
+    .foods{font-size:92px;}

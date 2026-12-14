@@ -1,0 +1,84 @@
+/* 开场页 */
+  /* 开场页 */
+  .start-overlay{
+    position:fixed;inset:0;z-index:40;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    
+    background:radial-gradient(circle at 50% 32%,rgba(26,90,130,.4),rgba(7,28,50,.82));
+    backdrop-filter:blur(4px);
+    transition:opacity .4s,visibility .4s;
+    text-align:center;padding:21.6px 76.8px;}
+  .start-overlay > * + *{margin-top:21.6px;}
+  .start-overlay.hide{opacity:0;visibility:hidden;pointer-events:none;}
+  .start-monkey{
+    font-size:140px;line-height:1;
+    animation:idleHop 1.8s ease-in-out infinite;
+    filter:drop-shadow(0 14px 14px rgba(0,0,0,.4));
+  }
+  @keyframes idleHop{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+  .start-title{
+    font-size:88px;font-weight:900;letter-spacing:3px;
+    color:#fff;line-height:1.05;
+    text-shadow:0 6px 0 #0d3a5c,0 12px 24px rgba(0,0,0,.45);
+  }
+  .start-title .hl{
+    color:#ffe14d;
+    text-shadow:0 6px 0 var(--wood),0 0 30px rgba(255,225,77,.8);
+  }
+  .start-sub{
+    font-size:24px;font-weight:800;color:#d5f1ff;
+    text-shadow:0 2px 6px rgba(0,0,0,.5);
+  }
+  .start-chips{display:flex;flex-wrap:wrap;justify-content:center;}
+  .start-chips{margin-left:-7px;margin-right:-7px;}
+  .start-chips > *{margin:0 7px;}
+  .start-chips span{
+    font-size:17px;font-weight:800;color:#0e3a5c;
+    background:rgba(255,255,255,.88);
+    padding:.4em .9em;border-radius:999px;
+    box-shadow:0 4px 0 rgba(0,0,0,.22);
+  }
+  .start-actions{display:flex;align-items:center;margin-top:28.08px;}
+  .start-actions > * + *{margin-left:18px;}
+  .play-btn{
+    border:0;cursor:pointer;font-family:inherit;font-weight:900;
+    font-size:34px;color:#5a2b00;
+    padding:14.04px 96px;border-radius:999px;
+    background:linear-gradient(180deg,#fff08a,#ffc12e 60%,#ffa32e);
+    border:4px solid #fff;
+    box-shadow:0 9px 0 #c26a00,0 18px 32px rgba(0,0,0,.4);
+    transition:transform .1s,box-shadow .1s;
+    animation:playPulse 1.7s ease-in-out infinite;
+  }
+  .play-btn:active{transform:translateY(6px);box-shadow:0 3px 0 #c26a00;}
+  @keyframes playPulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.045);}
+  }
+  /* 遥控器没有 RB，开场页给一个可聚焦的图鉴入口 */
+  .start-collection{
+    border:3px solid rgba(255,255,255,.55);cursor:pointer;font-family:inherit;font-weight:900;
+    font-size:24px;color:#fff;
+    padding:14.04px 34px;border-radius:999px;
+    background:rgba(255,255,255,.16);
+    box-shadow:0 8px 0 rgba(12,52,84,.45),0 14px 26px rgba(0,0,0,.3);
+    transition:transform .1s,background .15s;
+  }
+  .start-collection:active{transform:translateY(5px);box-shadow:0 3px 0 rgba(12,52,84,.45);}
+  .play-btn.focused,.start-collection.focused{
+    outline:4px solid #ffe27a;outline-offset:6px;
+    background:rgba(255,255,255,.34);
+  }
+  .play-btn.focused{background:linear-gradient(180deg,#fff08a,#ffc12e 60%,#ffa32e);}
+  .start-hint{
+    font-size:16px;color:#a8d8f2;font-weight:700;
+    max-width:620px;line-height:1.6;
+  }
+  .start-exit{
+    border:0;cursor:pointer;font-family:inherit;font-weight:800;
+    font-size:16px;color:#d5f1ff;letter-spacing:.06em;
+    padding:.5em 1.4em;border-radius:999px;
+    background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.42);
+    transition:background .15s;
+  }
+  .start-exit:hover{background:rgba(255,255,255,.24);}

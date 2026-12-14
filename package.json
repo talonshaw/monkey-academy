@@ -1,0 +1,26 @@
+{
+  "name": "monkey-academy",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "小猴学堂（Monkey Academy）— Windows 桌面 / Android TV 双端小游戏合集",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "sync:android": "node scripts/sync-android-assets.mjs",
+    "build:android": "npm run build && npm run sync:android",
+    "build:windows": "npm run build && tauri build",
+    "dev:windows": "tauri dev",
+    "icons": "tauri icon public/monkey-academy-icon.jpg"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
+  }
+}

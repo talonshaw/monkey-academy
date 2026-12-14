@@ -1,0 +1,97 @@
+/* 舞台、题板、答案格、底部操作提示 */
+  /* ================= 舞台 ================= */
+  .arena{
+    flex:1;min-height:0;width:100%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .arena > * + *{margin-top:15.12px;}
+
+  /* 题板 */
+  .qboard{
+    position:relative;flex-shrink:0;
+    width:780px;
+    padding:15.12px 76.8px 21.6px;
+    text-align:center;
+    background:linear-gradient(180deg,#fffdf4,#ffedc2 78%,#ffdfa0);
+    border:5px solid #fff;
+    border-radius:26px;
+    box-shadow:0 8px 0 var(--wood),0 16px 30px rgba(14,60,100,.28),inset 0 0 0 3px rgba(176,106,53,.18);
+    transform:rotate(-.6deg);
+    overflow:hidden;
+  }
+  .qboard::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.75) 46%,transparent 60%);
+    transform:translateX(-130%);
+    animation:sweep 4.5s ease-in-out infinite;
+  }
+  @keyframes sweep{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+  .qtag{
+    display:inline-block;
+    background:linear-gradient(180deg,#ff9a3d,#ff4f75);
+    color:#fff;font-weight:900;font-size:18px;
+    padding:.28em 1.1em;border-radius:999px;border:3px solid #fff;
+    box-shadow:0 4px 0 #b52e50;
+    transform:rotate(-2deg);
+    margin-bottom:4.32px;
+  }
+  .q{
+    font-size:101.52px;
+    font-weight:900;letter-spacing:1px;line-height:1;
+    color:var(--ink);white-space:nowrap;
+    text-shadow:0 4px 0 rgba(176,106,53,.22),0 8px 14px rgba(255,255,255,.5);
+    transition:transform .2s;
+  }
+  .q.shake{animation:shake .4s;}
+  .q.pop{animation:pop .35s;}
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-14px)}
+    40%{transform:translateX(12px)}
+    60%{transform:translateX(-9px)}
+    80%{transform:translateX(7px)}
+  }
+  @keyframes pop{
+    0%{transform:scale(1)}
+    40%{transform:scale(1.14)}
+    100%{transform:scale(1)}
+  }
+
+  /* 答案格 */
+  .answer{
+    display:flex;justify-content:center;align-items:center;}
+  .answer > * + *{margin-left:21.6px;}
+  .dbox{
+    width:116px;height:124px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:86.4px;font-weight:900;line-height:1;
+    color:var(--pink);
+    background:linear-gradient(180deg,#ffffff,#ffe9f1);
+    border:4px dashed #ffb3cd;border-radius:20px;
+    box-shadow:0 5px 0 rgba(232,59,111,.18);
+    transition:.18s;
+  }
+  .dbox.on{
+    border-style:solid;border-color:var(--pink);color:#e83b6f;
+    background:linear-gradient(180deg,#fff,#ffd9e7);
+    box-shadow:0 5px 0 rgba(232,59,111,.3),0 0 18px rgba(255,95,143,.35);
+  }
+  .answer.flash-ok .dbox{
+    border-color:var(--green);color:#17a75c;
+    background:linear-gradient(180deg,#fff,#d6ffe8);
+    box-shadow:0 5px 0 rgba(23,167,92,.3),0 0 22px rgba(47,210,123,.6);
+    animation:flash .4s;
+  }
+  .answer.flash-bad .dbox{
+    border-color:var(--red);color:#e13232;
+    background:linear-gradient(180deg,#fff,#ffdede);
+    box-shadow:0 5px 0 rgba(225,50,50,.3),0 0 22px rgba(255,81,81,.6);
+    animation:flash .4s;
+  }
+  @keyframes flash{0%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+  /* 底部操作提示 */
+  .hint{
+    font-size:14px;color:rgba(255,255,255,.92);font-weight:800;
+    text-align:center;line-height:1.4;flex-shrink:0;
+    text-shadow:0 1px 3px rgba(0,35,20,.55);
+  }

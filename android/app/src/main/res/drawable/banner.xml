@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android TV 桌面图标：320×180 banner，渐变底 + 居中的应用图标 -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="#2EA8E8"
+                android:endColor="#0D3A5C"
+                android:startColor="#7FD8FF" />
+        </shape>
+    </item>
+    <item android:gravity="center">
+        <bitmap
+            android:antialias="true"
+            android:src="@mipmap/ic_launcher" />
+    </item>
+</layer-list>

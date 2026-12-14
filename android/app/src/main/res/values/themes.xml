@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 无标题栏 + 全屏；沉浸式由 Activity 的 systemUiVisibility 接管 -->
+    <style name="AppTheme" parent="@android:style/Theme.NoTitleBar.Fullscreen">
+        <item name="android:windowBackground">#0D3A5C</item>
+        <item name="android:windowNoTitle">true</item>
+    </style>
+</resources>

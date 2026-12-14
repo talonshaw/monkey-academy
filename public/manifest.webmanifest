@@ -1,0 +1,23 @@
+{
+  "name": "小猴学堂",
+  "short_name": "小猴学堂",
+  "description": "小猴学堂 · 儿童启蒙小游戏合集",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "landscape",
+  "background_color": "#2ea8e8",
+  "theme_color": "#2ea8e8",
+  "categories": ["education", "games", "kids"],
+  "icons": [
+    {
+      "src": "./monkey-academy-icon.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

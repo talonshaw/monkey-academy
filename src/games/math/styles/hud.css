@@ -1,0 +1,88 @@
+/* HUD、连击徽章、倒计时 */
+  /* ================= 游戏主容器 ================= */
+  /* 内边距统一由 .stage .game（stage.css，带安全边距变量）提供 */
+  .game{
+    position:relative;z-index:2;
+    height:100%;max-width:1500px;margin:0 auto;
+    display:flex;flex-direction:column;align-items:center;}
+  /* .game 的实际布局由 wide.css 的 grid 接管（无条件生效），
+     这里的 flex 声明只在 wide.css 未加载时兜底，间距由 grid gap 提供 */
+
+  /* HUD */
+  .hud{
+    width:100%;display:flex;align-items:center;justify-content:space-between;}
+  .hud > * + *{margin-left:20px;}
+  .hud-group{display:flex;align-items:center;}
+  .hud-group > * + *{margin-left:16px;}
+  .stat{
+    display:flex;align-items:center;
+    background:linear-gradient(180deg,#ffffff,#fff0cd);
+    border:3px solid #fff;border-radius:999px;
+    padding:.34em .95em;
+    font-weight:900;font-size:25px;
+    box-shadow:var(--hud-shadow);
+    white-space:nowrap;}
+  .stat > * + *{margin-left:.45em;}
+  .stat .ico{font-size:1.05em;filter:drop-shadow(0 2px 0 rgba(0,0,0,.1));}
+  .stat .lb{font-size:.66em;color:#7c8ba0;letter-spacing:1px;}
+  .stat b{font-size:1.2em;line-height:1;color:#f2711c;font-variant-numeric:tabular-nums;}
+  .stat.best b{color:#9b59b6;}
+  #score.bump{display:inline-block;animation:scorePop .45s cubic-bezier(.2,1.6,.4,1);}
+  @keyframes scorePop{0%{transform:scale(1)}40%{transform:scale(1.5) rotate(-4deg)}100%{transform:scale(1)}}
+
+  .combo{
+    display:flex;align-items:center;
+    background:linear-gradient(180deg,#ff9a3d,#ff4f75);
+    color:#fff;font-weight:900;font-size:20px;
+    padding:.36em 1em;border-radius:999px;border:3px solid #fff;
+    box-shadow:0 5px 0 #b52e50,0 0 22px rgba(255,95,143,.55);
+    opacity:0;transform:scale(.6);transition:.25s;
+    white-space:nowrap;}
+  .combo.show{opacity:1;transform:scale(1);}
+  .combo.bump{animation:comboBump .42s cubic-bezier(.2,1.6,.4,1);}
+  @keyframes comboBump{0%{transform:scale(1)}35%{transform:scale(1.2) rotate(-3deg)}100%{transform:scale(1)}}
+  /* 连击徽章分级：铜(3+) / 银(5+) / 金(10+) */
+  .combo.tier1{background:linear-gradient(180deg,#ffd98a,#e8a13a);box-shadow:0 5px 0 #a8752a,0 0 22px rgba(232,161,58,.6);}
+  .combo.tier2{background:linear-gradient(180deg,#eef5fd,#9fb4cc);color:#243a52;box-shadow:0 5px 0 #6f8199,0 0 22px rgba(159,180,204,.7);}
+  .combo.tier3{background:linear-gradient(180deg,#ffe98a,#ffb400);color:#6b4300;box-shadow:0 5px 0 #b37b00,0 0 32px rgba(255,200,0,.9);}
+
+  .btn-restart{
+    border:0;cursor:pointer;font-family:inherit;font-weight:900;
+    font-size:20px;color:#fff;
+    padding:.42em 1.15em;border-radius:999px;
+    background:linear-gradient(180deg,#5ec8ff,#2e86ff);
+    border:3px solid #fff;
+    box-shadow:0 5px 0 #1d5fbb,0 8px 16px rgba(20,60,120,.28);
+    transition:transform .1s,box-shadow .1s;
+    white-space:nowrap;
+  }
+  .btn-restart:active{transform:translateY(4px);box-shadow:0 1px 0 #1d5fbb;}
+
+  /* 倒计时 */
+  .timer{width:100%;display:flex;align-items:center;flex-shrink:0;}
+  .timer > * + *{margin-left:10px;}
+  .timer .ico{font-size:28px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18));}
+  .timer-bar{
+    flex:1;height:22px;border-radius:999px;overflow:hidden;
+    background:rgba(12,48,80,.32);
+    border:3px solid #fff;
+    box-shadow:inset 0 3px 6px rgba(0,0,0,.28);
+  }
+  .timer-fill{
+    height:100%;width:100%;border-radius:999px;
+    transition:width .1s linear;
+    box-shadow:inset 0 3px 6px rgba(255,255,255,.35);
+  }
+  .timer-bar.danger{animation:dangerPulse .55s ease-in-out infinite;}
+  @keyframes dangerPulse{
+    0%,100%{box-shadow:inset 0 3px 6px rgba(0,0,0,.28),0 0 0 rgba(255,70,70,0);}
+    50%{box-shadow:inset 0 3px 6px rgba(0,0,0,.28),0 0 18px rgba(255,70,70,.85);}
+  }
+  .timer-num{
+    font-weight:900;font-size:22px;color:#fff;
+    min-width:3.4em;text-align:center;
+    background:rgba(12,48,80,.4);
+    padding:.12em .6em;border-radius:999px;
+    border:2px solid rgba(255,255,255,.7);
+    font-variant-numeric:tabular-nums;flex-shrink:0;
+  }

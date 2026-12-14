@@ -1,0 +1,10 @@
+@import './hud.css';
+@import './board.css';
+@import './arena.css';
+@import './keypad.css';
+@import './settings.css';
+@import './collection.css';
+@import './reward.css';
+@import './start.css';
+/* 宽屏双栏：舞台逻辑分辨率固定为 1920×1080，双栏布局始终生效 */
+@import './wide.css';

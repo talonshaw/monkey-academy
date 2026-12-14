@@ -1,0 +1,41 @@
+/* 背景场景：天空 / 太阳 / 云 / 山 / 草地 */
+  /* ================= 场景 ================= */
+  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
+  .sky{position:absolute;inset:0;background:linear-gradient(180deg,#2ea8e8 0%,#7fd8ff 42%,#c9f3ff 68%,#f0fdff 100%);}
+  .sun{
+    position:absolute;top:5%;right:9%;width:172.8px;height:172.8px;border-radius:50%;
+    background:radial-gradient(circle at 35% 32%,#fffbe0,#ffe14d 55%,#ffb400);
+    box-shadow:0 0 97.2px rgba(255,214,61,.75);
+    animation:sunPulse 6s ease-in-out infinite;
+  }
+  .sun::before{
+    content:"";position:absolute;inset:-55%;border-radius:50%;z-index:-1;
+    background:repeating-conic-gradient(rgba(255,246,190,.30) 0deg 7deg,transparent 7deg 22deg);
+    animation:spin 48s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes sunPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+
+  .cloud{position:absolute;background:#fff;border-radius:999px;opacity:.72;filter:blur(.4px);}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%;}
+  .cloud.c1{top:44%;width:183.6px;height:58.32px;animation:drift 58s linear infinite;}
+  .cloud.c1::before{width:82.08px;height:82.08px;left:21.6px;top:-41.04px;}
+  .cloud.c1::after{width:60.48px;height:60.48px;right:25.92px;top:-30.24px;}
+  .cloud.c2{top:56%;width:129.6px;height:41.04px;opacity:.5;animation:drift 78s linear infinite 6s;}
+  .cloud.c2::before{width:60.48px;height:60.48px;left:17.28px;top:-30.24px;}
+  .cloud.c2::after{width:43.2px;height:43.2px;right:21.6px;top:-21.6px;}
+  .cloud.c3{top:33%;width:90.72px;height:30.24px;opacity:.4;animation:drift 96s linear infinite 22s;}
+  .cloud.c3::before{width:43.2px;height:43.2px;left:10.8px;top:-21.6px;}
+  @keyframes drift{
+    from{transform:translateX(-576px);}
+    to{transform:translateX(2496px);}
+  }
+  .hill{position:absolute;bottom:43.2px;border-radius:50% 50% 0 0;}
+  .hill.l{left:-345.6px;width:1497.6px;height:367.2px;background:linear-gradient(180deg,#84e8a0,#49c06f);}
+  .hill.r{right:-384px;width:1420.8px;height:302.4px;background:linear-gradient(180deg,#6bd98f,#37a45c);}
+  .grass{
+    position:absolute;left:0;right:0;bottom:0;height:194.4px;
+    background:linear-gradient(180deg,#5ddc8a 0%,#39b461 55%,#2b9150 100%);
+    border-top:6px solid #7deea4;
+    box-shadow:0 -10px 30px rgba(31,120,70,.18);
+  }

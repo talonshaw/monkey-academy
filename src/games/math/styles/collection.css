@@ -1,0 +1,21 @@
+/* 食物图鉴（独立页）：26 种按 7 列铺满，格子与图标都放大 */
+  .collection-card{width:min(1180px,100%);}
+  .col-count{font-size:.55em;font-weight:900;color:#8a99ad;margin-left:.7em;}
+  .col-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:18px 20px;}
+  .col-item{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:rgba(255,255,255,.72);border:3px solid #ffe0a8;border-radius:20px;
+    padding:14px 8px 12px;}
+  .col-item > * + *{margin-top:6px;}
+  .col-item .ce{font-size:64px;line-height:1;filter:drop-shadow(0 3px 3px rgba(0,0,0,.14));}
+  .col-item .cn{font-weight:900;font-size:20px;color:#5a7390;white-space:nowrap;}
+  .col-item .cc{
+    font-weight:900;font-size:17px;line-height:1;color:#e07a1f;
+    background:rgba(255,214,140,.38);border-radius:999px;padding:4px 13px;
+  }
+  .col-item.locked{background:rgba(255,255,255,.45);border-color:#e7ecf2;}
+  .col-item.locked .ce{filter:grayscale(1);opacity:.28;}
+  .col-item.locked .cn{color:#b3bfcc;}
+  .col-item.locked .cc{color:#b3bfcc;background:rgba(215,224,234,.35);}
+  .col-item.rare{border-color:#ffcf4d;background:rgba(255,247,224,.95);box-shadow:0 0 0 4px rgba(255,207,77,.22);}
+  .col-item.rare .cn{color:#c25a00;}

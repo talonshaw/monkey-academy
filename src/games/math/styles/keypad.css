@@ -1,0 +1,28 @@
+/* 数字键盘 */
+  /* ================= 数字键盘（标准小键盘布局） ================= */
+  .keypad{display:flex;flex-direction:column;width:620px;flex-shrink:0;}
+  .keypad > * + *{margin-top:8.64px;}
+  .krow{display:grid;grid-template-columns:repeat(3,1fr);gap:8.64px;}
+  .key{
+    border:0;cursor:pointer;font-family:inherit;
+    font-size:42.12px;font-weight:900;line-height:1;
+    color:#1f3652;
+    padding:10.8px 0;
+    border-radius:16px;
+    background:linear-gradient(180deg,#ffffff,#dff3ff 78%,#c5e8ff);
+    box-shadow:0 7px 0 #93c3e6,0 12px 18px rgba(14,60,100,.22),inset 0 2px 0 #fff;
+    transition:transform .1s,box-shadow .1s,background .12s;
+    outline:none;
+  }
+  .key.wide{grid-column:1 / -1;padding:5.94px 0;}
+  .key:hover{background:linear-gradient(180deg,#fff,#e9f8ff 70%,#cdeaff);}
+  .key:active,.key.hit{
+    transform:translateY(5px);
+    box-shadow:0 2px 0 #93c3e6,0 4px 8px rgba(14,60,100,.2);
+    background:linear-gradient(180deg,#fff3b8,var(--gold) 80%,#ffc21e);
+  }
+  .key.focus{
+    background:linear-gradient(180deg,#fff8cf,var(--gold) 80%,#ffc21e);
+    box-shadow:0 7px 0 #d99b00,0 0 0 4px rgba(255,255,255,.85),0 0 26px rgba(255,216,61,.95);
+    transform:translateY(-2px);
+  }

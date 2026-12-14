@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+.vite/
+
+# Android：构建产物与同步进来的前端资源都由命令生成
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/app/src/main/assets/www/
+*.apk
+*.aab
+
+# Tauri / Rust
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# 签名材料绝不入库
+*.keystore
+*.jks
+
+# 工具链状态（本地工作台缓存与日志，不属于项目源码）
+.workbuddy/

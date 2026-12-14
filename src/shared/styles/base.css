@@ -1,0 +1,7 @@
+/* 全局样式入口：设计变量 → 共享组件（场景 / 特效）→ 舞台 */
+@import './tokens.css';
+/* 组件的样式随组件放在 shared/ui/ 下，此处只负责定死层叠顺序 */
+@import '../ui/scene.css';
+@import '../ui/effects.css';
+/* 舞台尺寸与安全边距最后导入：靠 .stage 前缀的更高权重覆盖各游戏样式 */
+@import '../ui/stage.css';

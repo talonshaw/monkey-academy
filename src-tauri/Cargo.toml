@@ -1,0 +1,21 @@
+[package]
+name = "monkey-academy"
+version = "1.0.0"
+description = "小猴学堂 · 儿童数学小游戏"
+edition = "2021"
+rust-version = "1.77"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-process = "2"
+
+# 单文件体积优先：release 下开 LTO、去符号、panic=abort
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

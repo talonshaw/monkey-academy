@@ -1,0 +1,25 @@
+/* 设计变量、重置、页面底色
+   说明：这里只收「改主题时要一起调」的品牌色与全局阴影。
+   各组件的一次性色阶（渐变、描边高光等）仍就近写在对应 styles/ 文件里，
+   不做全量 token 化 —— 200+ 个一次性色值抽象成变量只会增加翻找成本。 */
+  :root{
+    --ink:#22374f;
+    --cream:#fffdf3;
+    --wood:#b06a35;
+    --wood-d:#7d4522;
+    --pink:#ff5f8f;
+    --gold:#ffd83d;
+    --green:#2fd27b;
+    --red:#ff5151;
+    --hud-shadow:0 5px 0 rgba(18,52,82,.22),0 10px 20px rgba(18,52,82,.16);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:"Nunito","Baloo 2","Arial Rounded MT Bold","PingFang SC","Microsoft YaHei",sans-serif;
+    color:var(--ink);
+    background:linear-gradient(180deg,#2ea8e8,#8fe3ff 55%,#eafcff);
+    overflow:hidden;
+    user-select:none;
+  }

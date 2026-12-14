@@ -1,0 +1,61 @@
+/* 舞台与安全边距：逻辑分辨率固定 1920×1080，按窗口等比缩放 */
+:root {
+  --stage-scale: 1;
+  /* 电视过扫描安全边距（约 5%），所有可读内容都落在这个范围内 */
+  --safe-x: 96px;
+  --safe-y: 54px;
+  --letterbox: #0b2233;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--letterbox);
+}
+
+.viewport {
+  position: fixed;
+  inset:0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--letterbox);
+}
+
+.stage {
+  position: relative;
+  flex: none;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  transform: scale(var(--stage-scale));
+  transform-origin: center center;
+  /* 舞台内的阴影/光晕不会被裁掉 */
+  isolation: isolate;
+}
+
+/* 主内容留出安全边距；背景场景仍然铺满整块舞台 */
+.stage .game {
+  height: 100%;
+  padding: var(--safe-y) var(--safe-x) calc(var(--safe-y) - 12px);
+}
+
+.stage .start-overlay,
+.stage .settings-page {
+  padding: calc(var(--safe-y) + 18px) calc(var(--safe-x) + 18px);
+}
+
+.stage .toast {
+  top: var(--safe-y);
+}
+
+/* 收起状态下彻底移出画面，避免在安全边距处露出边缘 */
+.stage .toast:not(.show) {
+  transform: translateX(-50%) translateY(-140px);
+}
+
+/* 焦点框：手柄 / 遥控器导航时清晰可见（电视上没有鼠标悬停） */
+.stage .key.focus {
+  outline: none;
+}
