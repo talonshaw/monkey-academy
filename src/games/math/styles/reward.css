@@ -9,6 +9,7 @@
   .reward-fx::before{
     content:'';position:absolute;inset:0;opacity:0;
     background:radial-gradient(circle at 50% 44%,rgba(4,20,38,.52),rgba(3,14,30,.88));
+    -webkit-backdrop-filter:blur(3px);
     backdrop-filter:blur(3px);
   }
   .reward-fx.show::before{animation:veilIn .3s ease-out forwards;}
@@ -31,7 +32,9 @@
   .reward-rays{
     position:absolute;width:620px;height:620px;
     border-radius:50%;opacity:0;pointer-events:none;
-    background:repeating-conic-gradient(from 0deg,rgba(255,214,61,.55) 0deg 6deg,rgba(255,214,61,0) 6deg 22deg);
+    /* Chromium 66 不支持 conic-gradient，改用预生成的射线 SVG */
+    background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%27-50%20-50%20100%20100%27%3E%3Cpath%20d%3D%27M0%200L79.89%20-4.19A80%2080%200%200%201%2079.89%204.19ZM0%200L75.41%2026.70A80%2080%200%200%201%2072.21%2034.44ZM0%200L59.45%2053.53A80%2080%200%200%201%2053.53%2059.45ZM0%200L34.44%2072.21A80%2080%200%200%201%2026.70%2075.41ZM0%200L4.19%2079.89A80%2080%200%200%201%20-4.19%2079.89ZM0%200L-26.70%2075.41A80%2080%200%200%201%20-34.44%2072.21ZM0%200L-53.53%2059.45A80%2080%200%200%201%20-59.45%2053.53ZM0%200L-72.21%2034.44A80%2080%200%200%201%20-75.41%2026.70ZM0%200L-79.89%204.19A80%2080%200%200%201%20-79.89%20-4.19ZM0%200L-75.41%20-26.70A80%2080%200%200%201%20-72.21%20-34.44ZM0%200L-59.45%20-53.53A80%2080%200%200%201%20-53.53%20-59.45ZM0%200L-34.44%20-72.21A80%2080%200%200%201%20-26.70%20-75.41ZM0%200L-4.19%20-79.89A80%2080%200%200%201%204.19%20-79.89ZM0%200L26.70%20-75.41A80%2080%200%200%201%2034.44%20-72.21ZM0%200L53.53%20-59.45A80%2080%200%200%201%2059.45%20-53.53ZM0%200L72.21%20-34.44A80%2080%200%200%201%2075.41%20-26.70Z%27%20fill%3D%27%23ffd63d%27%20fill-opacity%3D%270.55%27%2F%3E%3C%2Fsvg%3E");
+    background-position:center;background-size:100% 100%;background-repeat:no-repeat;
     -webkit-mask-image:radial-gradient(circle,rgba(0,0,0,1) 14%,rgba(0,0,0,.5) 44%,transparent 72%);
     mask-image:radial-gradient(circle,rgba(0,0,0,1) 14%,rgba(0,0,0,.5) 44%,transparent 72%);
     animation:raysSpin 9s linear infinite;

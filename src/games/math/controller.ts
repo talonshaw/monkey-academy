@@ -465,7 +465,7 @@ export function mountMathGame(host: GameHost): GameInstance {
       if (host.profile === 'tv') delete window.__tvBack;
       // 离开前把定时器与 DOM 一并清理，避免残留回调继续改已移除的节点
       view.destroy();
-      host.root.replaceChildren();
+      host.root.textContent = '';
     },
   };
 }
