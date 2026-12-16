@@ -12,9 +12,10 @@
   .start-overlay.hide{opacity:0;visibility:hidden;pointer-events:none;}
   .start-monkey{
     font-size:140px;line-height:1;
-    animation:idleHop 1.8s ease-in-out infinite;
     filter:drop-shadow(0 14px 14px rgba(0,0,0,.4));
   }
+  /* 开场页收起后暂停装饰动画，避免隐藏层仍持续跑动画 */
+  .start-overlay:not(.hide) .start-monkey{animation:idleHop 1.8s ease-in-out infinite;}
   @keyframes idleHop{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
   .start-title{
     font-size:88px;font-weight:900;letter-spacing:3px;
@@ -48,8 +49,8 @@
     border:4px solid #fff;
     box-shadow:0 9px 0 #c26a00,0 18px 32px rgba(0,0,0,.4);
     transition:transform .1s,box-shadow .1s;
-    animation:playPulse 1.7s ease-in-out infinite;
   }
+  .start-overlay:not(.hide) .play-btn{animation:playPulse 1.7s ease-in-out infinite;}
   .play-btn:active{transform:translateY(6px);box-shadow:0 3px 0 #c26a00;}
   @keyframes playPulse{
     0%,100%{transform:scale(1);}

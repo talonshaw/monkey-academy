@@ -1,0 +1,63 @@
+/* TV 轻量模式：createHost 在 #stage 上挂 .tv，仅电视端生效，桌面端保持完整动效 */
+/* 1. 停掉常驻装饰动画（太阳旋转/云漂移/扫光/按钮脉冲/奖励射线/稀有发光等） */
+.stage.tv .sun,
+.stage.tv .sun::before,
+.stage.tv .cloud,
+.stage.tv .qboard::after,
+.stage.tv .start-monkey,
+.stage.tv .play-btn,
+.stage.tv .reward-rays,
+.stage.tv .reward-ring,
+.stage.tv .reward-title,
+.stage.tv .food.rare,
+.stage.tv .timer-bar.danger,
+.stage.tv .game.shake-game {
+  animation: none !important;
+}
+
+/* 云改为静态位置，去掉 blur 滤镜 */
+.stage.tv .cloud{
+  filter: none !important;
+  transform: none !important;
+}
+.stage.tv .cloud.c1{left: 12%; top: 34%;}
+.stage.tv .cloud.c2{left: 58%; top: 48%;}
+.stage.tv .cloud.c3{left: 38%; top: 24%;}
+
+/* 2. 去掉 Chromium 66 / 老 GPU 上昂贵的 filter */
+.stage.tv .m-face,
+.stage.tv .m-shadow,
+.stage.tv .stick,
+.stage.tv .foods,
+.stage.tv .food,
+.stage.tv .slot.filled::after,
+.stage.tv .start-monkey,
+.stage.tv .reward-emoji,
+.stage.tv .stat .ico,
+.stage.tv .timer .ico,
+.stage.tv .col-item .ce {
+  filter: none !important;
+}
+
+/* 3. 半透明毛玻璃在大屏上代价高，TV 直接改为纯色/渐变背景 */
+.stage.tv .start-overlay,
+.stage.tv .settings-page,
+.stage.tv .confirm-layer,
+.stage.tv .reward-fx::before {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* 4. 静态大模糊阴影降级为轻量阴影，减少首帧与合成开销 */
+.stage.tv .sun{box-shadow: none;}
+.stage.tv .grass{box-shadow: none;}
+.stage.tv .qboard{
+  box-shadow: 0 8px 0 var(--wood), inset 0 0 0 3px rgba(176,106,53,.18);
+}
+.stage.tv .qboard::after{display: none;}
+
+/* 5. 倒计时进度条不用 transition，避免电视上持续合成动画 */
+.stage.tv .timer-fill{transition: none;}
+.stage.tv .timer-bar.danger{
+  box-shadow: inset 0 3px 6px rgba(0,0,0,.28), 0 0 18px rgba(255,70,70,.75);
+}
