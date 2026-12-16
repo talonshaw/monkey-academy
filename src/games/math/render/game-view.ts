@@ -12,17 +12,11 @@ import {
   buildKeypad,
   collectionMarkup,
   gameMarkup,
-  HURT_FRAMES,
   rewardMarkup,
   settingsMarkup,
   startMarkup,
 } from './template';
-
-/** 挨锤动画每帧时长（毫秒）：两帧一轮 ≈ 700ms，与 CSS 的 --hurt-frame 同源 */
-const HURT_FRAME_MS = 350;
-
-/** .m-face 上可能出现的外观状态：core 的三种 + 两个临时反应 */
-type FaceState = MonkeyState | 'happy' | 'hurt';
+import { HAPPY_DURATION_MS, HURT_DURATION_MS, MonkeyAnimator, type FaceState } from './monkey-frames';
 
 export interface GameViewCallbacks {
   onPlay: () => void;
@@ -66,6 +60,7 @@ export class GameView {
   private readonly keys: HTMLButtonElement[];
   private readonly effects: Effects;
   private readonly reward: RewardView;
+  private readonly animator: MonkeyAnimator;
 
   private currentFoods: Food[] = [];
   private lastScore = 0;
@@ -75,6 +70,8 @@ export class GameView {
   private applied: FaceState | null = null;
   /** 临时覆盖状态：开心 / 挨锤，播完回到 baseState */
   private override: 'happy' | 'hurt' | null = null;
+  /** 晕倒后锁住表现：不再响应受击/庆祝，也不被答对后的期待状态顶掉，直到食物落位 */
+  private faintLock = false;
   private overrideTimer = 0;
   private stickTimer = 0;
   private answerTimer = 0;
@@ -102,7 +99,7 @@ export class GameView {
     this.comboEl = $('#combo', root);
     this.foodsEl = $('#foods', root);
     this.monkeyEl = $('#mFace', root);
-    this.monkeyEl.style.setProperty('--hurt-frame', `${HURT_FRAME_MS}ms`);
+    this.animator = new MonkeyAnimator($<HTMLImageElement>('#mAnim', root));
     this.stickEl = $('#stick', root);
     this.timerFillEl = $('#timerFill', root);
     this.timerNumEl = $('#timerNum', root);
@@ -174,11 +171,11 @@ export class GameView {
       case 'answer:wrong':
         this.flashAnswer('bad', 1100);
         this.shakeQuestion();
-        this.hurt();
+        if (!this.faintLock) this.hurt();
         break;
       case 'answer:timeout':
         this.ansEl.classList.remove('flash-ok', 'flash-bad');
-        this.hurt();
+        if (!this.faintLock) this.hurt();
         break;
       case 'score':
         this.renderScore(event.score, event.best);
@@ -223,7 +220,7 @@ export class GameView {
       case 'celebrate':
         this.effects.flash('ok');
         this.effects.burst();
-        this.happy(950);
+        this.happy();
         break;
       case 'floatScore':
         this.effects.floatScore(event.text, this.scoreEl);
@@ -317,21 +314,22 @@ export class GameView {
   }
 
   private renderMonkey(state: MonkeyState): void {
+    // 晕倒后只认食物落位；答对累加精力圈带来的 expectant 不顶掉趴地表现
+    if (this.faintLock && state !== 'faint') return;
     this.baseState = state;
-    // 挨锤动画优先播完（包括晕倒那一题），播完自然落到新的基础状态
+    if (state === 'faint') this.faintLock = true;
     this.applyFace();
   }
 
   /** 统一管理状态 class：同一时刻只留一个，避免 happy/hurt 叠加 */
   private applyFace(): void {
-    const state = this.override ?? this.baseState;
+    const state = this.faintLock ? 'faint' : this.override ?? this.baseState;
     if (state === this.applied) return; // 状态没变就不动 DOM，免得把两帧动画重启
     this.applied = state;
     const el = this.monkeyEl;
     el.classList.remove('expectant', 'happy', 'hurt', 'faint');
-    if (state === 'normal') return;
-    void el.offsetWidth; // 强制回流，同一状态再次触发时动画/帧序列能从头播
-    el.classList.add(state);
+    if (state !== 'normal') el.classList.add(state);
+    this.animator.play(state);
   }
 
   private clearOverride(): void {
@@ -340,6 +338,7 @@ export class GameView {
   }
 
   private faceOverride(kind: 'happy' | 'hurt', ms: number): void {
+    if (this.faintLock) return;
     this.override = kind;
     window.clearTimeout(this.overrideTimer);
     this.applyFace();
@@ -378,13 +377,13 @@ export class GameView {
     this.stickTimer = window.setTimeout(() => this.stickEl.classList.remove('smack'), 700);
   }
 
-  /** 答错 / 超时：挨锤两帧动画，一轮 = 每帧 HURT_FRAME_MS */
+  /** 答错 / 超时：播放 U00–U05 受击序列，播完回到基础状态 */
   private hurt(): void {
-    this.faceOverride('hurt', HURT_FRAME_MS * HURT_FRAMES.length);
+    this.faceOverride('hurt', HURT_DURATION_MS);
   }
 
-  private happy(ms: number): void {
-    this.faceOverride('happy', ms);
+  private happy(): void {
+    this.faceOverride('happy', HAPPY_DURATION_MS);
   }
 
   private showReward(food: Food, rare: boolean, sub: string): void {
@@ -407,8 +406,11 @@ export class GameView {
     this.foodsEl.appendChild(span);
     this.currentFoods = [food];
 
+    // 食物落位才解除晕倒锁，回到正常状态
+    this.faintLock = false;
+    this.clearOverride();
     this.renderMonkey('normal');
-    this.happy(950);
+    this.happy();
     this.happyStar();
     this.callbacks.playSound('redraw');
   }
@@ -443,8 +445,10 @@ export class GameView {
     this.ansEl.classList.remove('flash-ok', 'flash-bad');
     this.qEl.classList.remove('shake', 'pop');
     this.clearOverride();
-    this.monkeyEl.classList.remove('happy', 'hurt');
+    this.faintLock = false;
+    this.monkeyEl.classList.remove('expectant', 'happy', 'hurt', 'faint');
     this.applied = null;
+    this.animator.stop();
     this.stickEl.classList.remove('smack');
     this.effects.clearToast();
     this.reward.cancel();
@@ -469,6 +473,7 @@ export class GameView {
     window.clearTimeout(this.overrideTimer);
     window.clearTimeout(this.stickTimer);
     window.clearTimeout(this.answerTimer);
+    this.animator.stop();
     this.effects.clearToast();
     this.reward.cancel();
   }

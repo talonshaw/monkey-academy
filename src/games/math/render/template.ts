@@ -2,44 +2,12 @@ import { KEYPAD_ROWS } from '../core/keypad';
 import { FOOD_POOL } from '../core/foods';
 import type { InputProfile } from '@/shared/platform/input';
 
-import normalImg from '@assets/brand/monkey-normal.webp';
-import expectantImg from '@assets/brand/monkey-expectant.webp';
-import happyImg from '@assets/brand/monkey-happy.webp';
-import faintImg from '@assets/brand/monkey-faint.webp';
-import hurtFrame1 from '@assets/brand/monkey-hurt-1.webp';
-import hurtFrame2 from '@assets/brand/monkey-hurt-2.webp';
-
 /**
- * 猴子形象：位图统一按「头宽 344、脚底对齐」处理过，这里完全叠放，
- * 由 .m-face 上的状态 class 决定显示哪一张（同一时刻只会有一个状态 class）。
+ * 猴子形象：31 张 512×512 透明帧由 monkey-frames.ts 按状态逐帧切换，
+ * 这里只放一张 <img>，状态 class 仍写在 .m-face 上供 CSS 调整姿态。
  */
-const MONKEY_IMAGES = [
-  { state: 'normal', src: normalImg },
-  { state: 'expectant', src: expectantImg },
-  { state: 'happy', src: happyImg },
-  { state: 'faint', src: faintImg },
-] as const;
-
-/**
- * 挨锤两帧（难过 → 充气锤砸下）。
- * 换素材只改这个数组里的文件路径，动画时长在 arena.css 的 --hurt-frame。
- * 画布是 620×620（举锤更高更宽），CSS 里按 0.5 缩放居中 + 底部对齐。
- */
-export const HURT_FRAMES = [
-  { cls: 'm-img-hurt-a', src: hurtFrame1 },
-  { cls: 'm-img-hurt-b', src: hurtFrame2 },
-] as const;
-
-const MONKEY_LAYERS = [
-  ...MONKEY_IMAGES.map(
-    (img) =>
-      `<img class="m-img m-img-${img.state}" src="${img.src}" alt="" aria-hidden="true" draggable="false">`,
-  ),
-  ...HURT_FRAMES.map(
-    (frame) =>
-      `<img class="m-img ${frame.cls}" src="${frame.src}" alt="" aria-hidden="true" draggable="false">`,
-  ),
-].join('');
+const MONKEY_LAYERS =
+  '<img class="m-img m-img-anim" id="mAnim" alt="" aria-hidden="true" draggable="false">';
 
 const HINTS: Record<InputProfile, string> = {
   desktop:

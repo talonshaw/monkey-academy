@@ -9,10 +9,8 @@
     position:relative;flex-shrink:0;
     width:194.4px;height:194.4px;
     transform:translateY(-14.04px);   /* 整体略上移，与食物/圈更协调 */
-    --hurt-frame:350ms;               /* 挨锤动画每帧时长，game-view 会按常量覆盖 */
   }
-  .bob{position:absolute;inset:0;animation:idleBob 2.6s ease-in-out infinite;}
-  @keyframes idleBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5%)}}
+  .bob{position:absolute;inset:0;}
   .m-shadow{
     position:absolute;left:50%;bottom:1%;transform:translateX(-50%);
     width:72%;height:11%;border-radius:50%;
@@ -22,74 +20,17 @@
     position:absolute;left:50%;top:48%;width:100%;height:100%;
     transform:translate(-50%,-50%);
     filter:drop-shadow(0 8px 6px rgba(10,50,30,.25));
-    z-index:2;transition:transform .25s;
+    z-index:2;
   }
-  .m-face.happy{animation:happyBounce .9s ease;}
-  .m-face.expectant{animation:expectantWobble 1.2s ease;}
-  .m-face.faint{
-    animation:faintSlump 1.1s ease forwards;
-  }
-  /* 趴地是横向构图，只做很轻的下坠+侧倾，避免躺姿被转歪 */
-  @keyframes faintSlump{
-    0%{transform:translate(-50%,-50%)}
-    35%{transform:translate(-50%,-48.5%) rotate(-2deg)}
-    70%{transform:translate(-50%,-51%) rotate(1deg)}
-    100%{transform:translate(-50%,-50%) rotate(-1.5deg)}
-  }
-  /* 晕倒后缓慢起伏，看得出还在喘气 */
-  @keyframes faintBreath{
-    0%,100%{transform:scale(1) translateY(0)}
-    50%{transform:scale(1.015,.985) translateY(.6%)}
-  }
-  @keyframes expectantWobble{
-    0%,100%{transform:translate(-50%,-50%) rotate(0)}
-    25%{transform:translate(-50%,-46%) rotate(-6deg)}
-    50%{transform:translate(-50%,-50%) rotate(5deg)}
-    75%{transform:translate(-50%,-46%) rotate(-4deg)}
-  }
-  @keyframes happyBounce{
-    0%,100%{transform:translate(-50%,-50%) scale(1) rotate(0deg)}
-    18%{transform:translate(-50%,-140%) scale(1.25) rotate(-10deg)}
-    36%{transform:translate(-50%,-50%) scale(.95,1.1) rotate(0deg)}
-    54%{transform:translate(-50%,-115%) scale(1.15) rotate(8deg)}
-    72%{transform:translate(-50%,-50%) scale(1,1.08) rotate(0deg)}
-    86%{transform:translate(-50%,-70%) scale(1.08) rotate(-4deg)}
-  }
-  @keyframes hurtFrameA{
-    0%,49.9%{opacity:1}
-    50%,100%{opacity:0}
-  }
-  @keyframes hurtFrameB{
-    0%,49.9%{opacity:0}
-    50%,100%{opacity:1}
-  }
-
-  /* ================= 猴子（位图 · 统一 500×500 透明画布） ================= */
+  /* 31 张 512×512 透明帧由 JS 逐帧切换 src，CSS 不再叠加位移动画 */
   .m-img{
     position:absolute;inset:0;width:100%;height:100%;
-    opacity:0;pointer-events:none;user-select:none;
-    transform-origin:50% 97%;            /* 支点接近落脚线，呼吸时脚底不飘 */
-    animation:breathe 3.6s ease-in-out infinite;
+    pointer-events:none;user-select:none;
+    image-rendering:auto;
+    transition:transform .18s ease-out;
   }
-  /* 位图做不了眨眼/摆尾，只保留极轻的呼吸浮动 */
-  @keyframes breathe{
-    0%,100%{transform:translateY(0) scale(1)}
-    50%{transform:translateY(-.8%) scale(1.006,1.01)}
-  }
-  /* 状态→图片：JS 保证同一时刻只有一个状态 class，显隐与书写顺序无关 */
-  .m-face .m-img{opacity:0}
-  .m-face:not(.expectant):not(.happy):not(.hurt):not(.faint) .m-img-normal{opacity:1}
-  .m-face.expectant .m-img-expectant{opacity:1}
-  .m-face.happy .m-img-happy{opacity:1}
-  .m-face.faint .m-img-faint{opacity:1;animation:faintBreath 2.8s ease-in-out infinite;}
-  /* 挨锤两帧：轮流显隐形成砸下的动作，一轮 ≈ 2 × --hurt-frame */
-  .m-face.hurt .m-img-hurt-a{animation:hurtFrameA calc(var(--hurt-frame) * 2) linear both}
-  .m-face.hurt .m-img-hurt-b{animation:hurtFrameB calc(var(--hurt-frame) * 2) linear both}
-  /* 这两帧画布 620×620（举锤更高更宽）：0.5 缩放居中 + 底部对齐，头宽与脚线与其它状态一致 */
-  .m-face .m-img-hurt-a,
-  .m-face .m-img-hurt-b{
-    left:-12%;right:auto;top:auto;bottom:0;width:124%;height:auto;
-  }
+  /* 趴地帧原图主体偏上，下移一点让身体落在地面基线上 */
+  .m-face.faint .m-img{transform:translateY(11%)}
   .stick{
     position:absolute;top:0;left:10%;width:75.6px;height:75.6px;
     transform-origin:10% 10%;transform:rotate(-55deg);
