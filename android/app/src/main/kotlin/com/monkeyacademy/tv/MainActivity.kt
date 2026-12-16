@@ -50,7 +50,7 @@ class MainActivity : Activity() {
             isFocusable = true
             isFocusableInTouchMode = true
             setBackgroundColor(0xFF0D3A5C.toInt())
-            longClickable = false
+            isLongClickable = false
             // 避免遥控器长按 OK 触发 WebView 的文本选择菜单
             setOnLongClickListener { true }
         }
