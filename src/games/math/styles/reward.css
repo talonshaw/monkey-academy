@@ -9,6 +9,7 @@
   .reward-fx::before{
     content:'';position:absolute;inset:0;opacity:0;
     background:radial-gradient(circle at 50% 44%,rgba(4,20,38,.52),rgba(3,14,30,.88));
+    -webkit-backdrop-filter:blur(3px);
     backdrop-filter:blur(3px);
   }
   .reward-fx.show::before{animation:veilIn .3s ease-out forwards;}
@@ -31,18 +32,20 @@
   .reward-rays{
     position:absolute;width:620px;height:620px;
     border-radius:50%;opacity:0;pointer-events:none;
-    background:repeating-conic-gradient(from 0deg,rgba(255,214,61,.55) 0deg 6deg,rgba(255,214,61,0) 6deg 22deg);
+    /* Chromium 66 不支持 conic-gradient，改用预生成的射线 SVG */
+    background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9Jy01MCAtNTAgMTAwIDEwMCc+PHBhdGggZD0nTTAgMEw3OS44OSAtNC4xOUE4MCA4MCAwIDAgMSA3OS44OSA0LjE5Wk0wIDBMNzUuNDEgMjYuNzBBODAgODAgMCAwIDEgNzIuMjEgMzQuNDRaTTAgMEw1OS40NSA1My41M0E4MCA4MCAwIDAgMSA1My41MyA1OS40NVpNMCAwTDM0LjQ0IDcyLjIxQTgwIDgwIDAgMCAxIDI2LjcwIDc1LjQxWk0wIDBMNC4xOSA3OS44OUE4MCA4MCAwIDAgMSAtNC4xOSA3OS44OVpNMCAwTC0yNi43MCA3NS40MUE4MCA4MCAwIDAgMSAtMzQuNDQgNzIuMjFaTTAgMEwtNTMuNTMgNTkuNDVBODAgODAgMCAwIDEgLTU5LjQ1IDUzLjUzWk0wIDBMLTcyLjIxIDM0LjQ0QTgwIDgwIDAgMCAxIC03NS40MSAyNi43MFpNMCAwTC03OS44OSA0LjE5QTgwIDgwIDAgMCAxIC03OS44OSAtNC4xOVpNMCAwTC03NS40MSAtMjYuNzBBODAgODAgMCAwIDEgLTcyLjIxIC0zNC40NFpNMCAwTC01OS40NSAtNTMuNTNBODAgODAgMCAwIDEgLTUzLjUzIC01OS40NVpNMCAwTC0zNC40NCAtNzIuMjFBODAgODAgMCAwIDEgLTI2LjcwIC03NS40MVpNMCAwTC00LjE5IC03OS44OUE4MCA4MCAwIDAgMSA0LjE5IC03OS44OVpNMCAwTDI2LjcwIC03NS40MUE4MCA4MCAwIDAgMSAzNC40NCAtNzIuMjFaTTAgMEw1My41MyAtNTkuNDVBODAgODAgMCAwIDEgNTkuNDUgLTUzLjUzWk0wIDBMNzIuMjEgLTM0LjQ0QTgwIDgwIDAgMCAxIDc1LjQxIC0yNi43MFonIGZpbGw9JyNmZmQ2M2QnIGZpbGwtb3BhY2l0eT0nMC41NScvPjwvc3ZnPg==");
+    background-position:center;background-size:100% 100%;background-repeat:no-repeat;
     -webkit-mask-image:radial-gradient(circle,rgba(0,0,0,1) 14%,rgba(0,0,0,.5) 44%,transparent 72%);
     mask-image:radial-gradient(circle,rgba(0,0,0,1) 14%,rgba(0,0,0,.5) 44%,transparent 72%);
-    animation:raysSpin 9s linear infinite;
   }
+  .reward-fx.show:not(.flying) .reward-rays{animation:raysSpin 9s linear infinite;}
   @keyframes raysSpin{to{transform:rotate(360deg);}}
   .reward-ring{
     position:absolute;width:330px;height:330px;
     border-radius:50%;
     background:radial-gradient(circle,rgba(255,238,160,.95),rgba(255,196,60,.68) 46%,rgba(255,196,60,0) 72%);
-    animation:ringPulse 1s ease-in-out infinite alternate;
   }
+  .reward-fx.show:not(.flying) .reward-ring{animation:ringPulse 1s ease-in-out infinite alternate;}
   @keyframes ringPulse{from{transform:scale(.92);opacity:.75}to{transform:scale(1.07);opacity:1}}
   .reward-emoji{
     position:relative;line-height:1;font-size:200px;
@@ -66,8 +69,8 @@
       radial-gradient(circle at 50% 44%,rgba(255,196,40,.26),rgba(255,196,40,0) 58%),
       radial-gradient(circle at 50% 44%,rgba(56,28,4,.52),rgba(18,9,2,.93));
   }
-  .reward-fx.rare .reward-title{
-    color:#fff6b8;
+  .reward-fx.rare .reward-title{color:#fff6b8;}
+  .reward-fx.rare.show:not(.flying) .reward-title{
     animation:rareGlow 1.1s ease-in-out infinite alternate;
   }
   @keyframes rareGlow{

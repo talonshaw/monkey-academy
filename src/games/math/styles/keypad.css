@@ -2,7 +2,7 @@
   /* ================= 数字键盘（标准小键盘布局） ================= */
   .keypad{display:flex;flex-direction:column;width:620px;flex-shrink:0;}
   .keypad > * + *{margin-top:8.64px;}
-  .krow{display:grid;grid-template-columns:repeat(3,1fr);gap:8.64px;}
+  .krow{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:8.64px;}
   .key{
     border:0;cursor:pointer;font-family:inherit;
     font-size:42.12px;font-weight:900;line-height:1;

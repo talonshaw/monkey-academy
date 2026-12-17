@@ -6,7 +6,10 @@ import android.os.Bundle
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
+import android.util.Log
+import android.webkit.ConsoleMessage
 import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
@@ -50,7 +53,7 @@ class MainActivity : Activity() {
             isFocusable = true
             isFocusableInTouchMode = true
             setBackgroundColor(0xFF0D3A5C.toInt())
-            longClickable = false
+            isLongClickable = false
             // 避免遥控器长按 OK 触发 WebView 的文本选择菜单
             setOnLongClickListener { true }
         }
@@ -65,7 +68,30 @@ class MainActivity : Activity() {
             override fun shouldInterceptRequest(
                 view: WebView,
                 request: WebResourceRequest,
-            ): WebResourceResponse? = loader.shouldInterceptRequest(request.url)
+            ): WebResourceResponse? {
+                val response = loader.shouldInterceptRequest(request.url) ?: return null
+                // 老 Android 的 MIME 表可能把 .js 猜成 text/plain / x-javascript，
+                // Chromium 对 module script 做严格 MIME 检查，这里按扩展名兜底。
+                when (request.url.path?.substringAfterLast('.', "")?.lowercase()) {
+                    "html", "htm" -> response.mimeType = "text/html"
+                    "js", "mjs" -> response.mimeType = "text/javascript"
+                    "css" -> response.mimeType = "text/css"
+                    "json", "webmanifest" -> response.mimeType = "application/json"
+                    "svg" -> response.mimeType = "image/svg+xml"
+                    "webp" -> response.mimeType = "image/webp"
+                    "png" -> response.mimeType = "image/png"
+                    "jpg", "jpeg" -> response.mimeType = "image/jpeg"
+                    "ico" -> response.mimeType = "image/x-icon"
+                }
+                return response
+            }
+        }
+        // 电视上没法直接看控制台，JS 报错统一打到 logcat（adb logcat -s MonkeyAcademy）
+        webView.webChromeClient = object : WebChromeClient() {
+            override fun onConsoleMessage(message: ConsoleMessage): Boolean {
+                Log.d("MonkeyAcademy", "[JS] ${message.message()} @ ${message.sourceId()}:${message.lineNumber()}")
+                return true
+            }
         }
 
         // 前端 window.AndroidShell.exit() → 关闭 App（见 src/shared/platform/shell.ts）

@@ -20,9 +20,10 @@ export default defineConfig({
     ],
   },
   build: {
-    // 兼容下限取 Chromium 105（2022-08）：flex gap / inset / conic-gradient / replaceChildren
-    // 均可直接用，:has() 与容器查询可用；不再为 Chromium 66 做语法或写法降级。
-    target: ['chrome105'],
+    // 兼容下限取 Chromium 66：小米电视 MIUI TV 2.28 系统 WebView 为 66.0.3359.158。
+    // 产物由 esbuild 降级 ES2020 语法；运行时 API 与 CSS 仍避开 Chromium 66 不支持的能力。
+    target: ['chrome66'],
+    cssTarget: ['chrome66'],
     outDir: 'dist',
     // 构建产物全部落在 dist/assets；public/ 下的静态文件保持原名留在 dist 根
     assetsDir: 'assets',

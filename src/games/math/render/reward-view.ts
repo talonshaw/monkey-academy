@@ -24,6 +24,9 @@ export class RewardView {
   private startedAt = 0;
   private endTimer = 0;
   private flyTimer = 0;
+  private landTimer = 0;
+  /** 手动跟踪食物飞行动画：Chromium 66 没有 Element.getAnimations */
+  private flyAnimation: Animation | null = null;
   private hooks: RewardHooks | null = null;
   private payload: RewardPayload | null = null;
   private landed = false;
@@ -35,6 +38,8 @@ export class RewardView {
     private readonly subEl: HTMLElement,
     private readonly foodsEl: HTMLElement,
     private readonly monkeyEl: HTMLElement,
+    /** 电视轻量模式：减少礼花数量 */
+    private readonly light = false,
   ) {
     this.root.addEventListener('click', () => this.skip());
   }
@@ -55,7 +60,7 @@ export class RewardView {
     this.subEl.textContent = payload.sub;
     this.root.classList.toggle('rare', payload.gold);
     this.root.classList.remove('flying');
-    this.emojiEl.getAnimations().forEach((a) => a.cancel());
+    this.cancelEmojiAnimation();
     this.root.classList.add('show');
 
     this.confetti(payload.gold);
@@ -64,6 +69,7 @@ export class RewardView {
     const flight = 900;
     window.clearTimeout(this.endTimer);
     window.clearTimeout(this.flyTimer);
+    window.clearTimeout(this.landTimer);
     this.endTimer = window.setTimeout(() => this.end(), total);
     this.flyTimer = window.setTimeout(() => this.fly(), total - flight - 20);
   }
@@ -81,10 +87,16 @@ export class RewardView {
     this.active = false;
     window.clearTimeout(this.endTimer);
     window.clearTimeout(this.flyTimer);
+    window.clearTimeout(this.landTimer);
     this.root.classList.remove('show', 'rare', 'flying');
-    this.emojiEl.getAnimations().forEach((a) => a.cancel());
+    this.cancelEmojiAnimation();
     this.hooks = null;
     this.payload = null;
+  }
+
+  private cancelEmojiAnimation(): void {
+    this.flyAnimation?.cancel();
+    this.flyAnimation = null;
   }
 
   private fly(): void {
@@ -99,8 +111,8 @@ export class RewardView {
     const scale = Math.max(0.16, Math.min(1, target.height / origin.height));
 
     this.root.classList.add('flying');
-    this.emojiEl.getAnimations().forEach((a) => a.cancel());
-    const animation = this.emojiEl.animate(
+    this.cancelEmojiAnimation();
+    this.flyAnimation = this.emojiEl.animate(
       [
         { transform: 'translate(0,0) scale(1)', opacity: 1 },
         { transform: `translate(${dx}px,${dy}px) scale(${scale})`, opacity: 0.95 },
@@ -108,16 +120,14 @@ export class RewardView {
       { duration: 900, easing: 'cubic-bezier(.42,0,.28,1)', fill: 'forwards' },
     );
 
-    // 关闭时机跟随飞行结束，避免计时抖动把轨迹截断
+    // 落位与关闭时机都用定时器对齐飞行时长：
+    // 不用 Animation.finished（Chromium 66 兼容性差），避免轨迹被截断或落位丢失
+    window.clearTimeout(this.landTimer);
     window.clearTimeout(this.endTimer);
+    this.landTimer = window.setTimeout(() => {
+      if (this.active) this.land();
+    }, 900);
     this.endTimer = window.setTimeout(() => this.end(), 980);
-    animation.finished
-      .then(() => {
-        if (this.active) this.land();
-      })
-      .catch(() => {
-        /* 动画被取消时忽略 */
-      });
   }
 
   /** 食物位此刻是空的，用临时占位元素量出落点 */
@@ -149,8 +159,9 @@ export class RewardView {
     this.active = false;
     window.clearTimeout(this.endTimer);
     window.clearTimeout(this.flyTimer);
+    window.clearTimeout(this.landTimer);
     this.root.classList.remove('show', 'rare', 'flying');
-    this.emojiEl.getAnimations().forEach((a) => a.cancel());
+    this.cancelEmojiAnimation();
     this.land();
     const done = this.hooks?.onDone;
     this.hooks = null;
@@ -160,7 +171,7 @@ export class RewardView {
 
   private confetti(gold: boolean): void {
     const icons = gold ? GOLD_ICONS : NORMAL_ICONS;
-    const count = gold ? 32 : 16;
+    const count = this.light ? (gold ? 10 : 6) : gold ? 32 : 16;
     for (let i = 0; i < count; i++) {
       const span = document.createElement('span');
       span.className = 'rc';
