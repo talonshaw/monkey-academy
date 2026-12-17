@@ -22,7 +22,7 @@
     filter:drop-shadow(0 8px 6px rgba(10,50,30,.25));
     z-index:2;
   }
-  /* 31 张 512×512 透明帧由 JS 逐帧切换 src，CSS 不再叠加位移动画 */
+  /* 31 张 256×256 透明帧由 JS 逐帧切换 src，CSS 不再叠加位移动画 */
   .m-img{
     position:absolute;inset:0;width:100%;height:100%;
     pointer-events:none;user-select:none;

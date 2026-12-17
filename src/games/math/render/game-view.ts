@@ -75,6 +75,10 @@ export class GameView {
   private overrideTimer = 0;
   private stickTimer = 0;
   private answerTimer = 0;
+  /** 倒计时缓存：只有文字/进度/档位变化才写 DOM */
+  private lastTimerText = '';
+  private lastTimerRatio = -1;
+  private lastTimerTier = '';
 
   constructor(
     root: HTMLElement,
@@ -107,7 +111,8 @@ export class GameView {
     this.digitEls = [...this.ansEl.querySelectorAll<HTMLElement>('.dbox')];
     this.slotEls = [...$('#slots', root).children] as HTMLElement[];
 
-    this.effects = new Effects($('#fx', root), $('#flash', root), $('#toast', root), this.gameEl);
+    const lightMode = profile === 'tv';
+    this.effects = new Effects($('#fx', root), $('#flash', root), $('#toast', root), this.gameEl, lightMode);
     this.reward = new RewardView(
       $('#rewardFx', root),
       $('#rewardEmoji', root),
@@ -115,6 +120,7 @@ export class GameView {
       $('#rewardSub', root),
       this.foodsEl,
       $('.monkey-area', root),
+      lightMode,
     );
     this.settings = new SettingsView(root, callbacks.settings);
     this.collection = new CollectionView(root, callbacks.onCloseCollection);
@@ -239,14 +245,26 @@ export class GameView {
     }
   }
 
-  /** 倒计时每帧刷新（时间来自 core，渲染层只负责画） */
+  /** 倒计时刷新（调用方已限频）：只在文字 / 进度档 / 颜色档变化时写 DOM */
   renderTimer(remain: number, limit: number): void {
     const ratio = Math.max(0, Math.min(1, remain / limit));
-    this.timerNumEl.textContent = `${Math.ceil(remain)}s`;
-    this.timerFillEl.style.width = `${ratio * 100}%`;
-    const hue = Math.round(ratio * 120);
-    this.timerFillEl.style.background = `linear-gradient(180deg,hsl(${hue},95%,72%),hsl(${hue},85%,50%))`;
-    this.timerBarEl.classList.toggle('danger', ratio <= 0.28);
+    const text = `${Math.ceil(remain)}s`;
+    if (text !== this.lastTimerText) {
+      this.timerNumEl.textContent = text;
+      this.lastTimerText = text;
+    }
+    // transform 不触发布局，且量化到千分位避免无意义的合成更新
+    const rounded = Math.round(ratio * 1000) / 1000;
+    if (rounded !== this.lastTimerRatio) {
+      this.timerFillEl.style.transform = `scaleX(${rounded})`;
+      this.lastTimerRatio = rounded;
+    }
+    const tier = ratio <= 0.28 ? 'danger' : ratio <= 0.55 ? 'warn' : '';
+    if (tier !== this.lastTimerTier) {
+      this.timerBarEl.classList.toggle('warn', tier === 'warn');
+      this.timerBarEl.classList.toggle('danger', tier === 'danger');
+      this.lastTimerTier = tier;
+    }
   }
 
   // ==================== 具体渲染 ====================
@@ -452,6 +470,9 @@ export class GameView {
     this.stickEl.classList.remove('smack');
     this.effects.clearToast();
     this.reward.cancel();
+    this.lastTimerText = '';
+    this.lastTimerRatio = -1;
+    this.lastTimerTier = '';
   }
 
   /** 重新开始 / 开场时收起奖励层 */

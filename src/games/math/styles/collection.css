@@ -1,7 +1,7 @@
 /* 食物图鉴（独立页）：26 种按 7 列铺满，格子与图标都放大 */
-  .collection-card{width:min(1180px,100%);}
+  .collection-card{width:1180px;max-width:100%;}
   .col-count{font-size:.55em;font-weight:900;color:#8a99ad;margin-left:.7em;}
-  .col-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:18px 20px;}
+  .col-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));grid-gap:18px 20px;}
   .col-item{
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     background:rgba(255,255,255,.72);border:3px solid #ffe0a8;border-radius:20px;

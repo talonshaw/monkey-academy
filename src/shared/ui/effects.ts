@@ -20,6 +20,8 @@ export class Effects {
     private readonly flashEl: HTMLElement,
     private readonly toastEl: HTMLElement,
     private readonly gameEl: HTMLElement,
+    /** 电视轻量模式：减少粒子数量，降低合成层与主线程压力 */
+    private readonly light = false,
   ) {}
 
   flash(kind: 'ok' | 'bad'): void {
@@ -50,7 +52,9 @@ export class Effects {
 
   burst(): void {
     const { x, y } = stageCenter();
-    for (let i = 0; i < 34; i++) {
+    const particleCount = this.light ? 10 : 34;
+    const starCount = this.light ? 3 : 7;
+    for (let i = 0; i < particleCount; i++) {
       const p = document.createElement('div');
       p.className = 'particle';
       p.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
@@ -73,10 +77,12 @@ export class Effects {
           },
         ],
         { duration, easing: 'cubic-bezier(.18,.9,.3,1)' },
-      ).onfinish = () => p.remove();
+      );
+      // 不用 Animation.onfinish（Chromium 66 支持不完整），按动画时长移除
+      window.setTimeout(() => p.remove(), duration + 50);
     }
 
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < starCount; i++) {
       const s = document.createElement('div');
       s.className = 'star';
       s.textContent = STAR_ICONS[Math.floor(Math.random() * STAR_ICONS.length)];
@@ -95,7 +101,8 @@ export class Effects {
           },
         ],
         { duration: 1150, easing: 'cubic-bezier(.2,.8,.4,1)' },
-      ).onfinish = () => s.remove();
+      );
+      window.setTimeout(() => s.remove(), 1200);
     }
   }
 

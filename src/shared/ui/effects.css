@@ -23,15 +23,18 @@
   .flash{
     position:absolute;inset:0;z-index:19;pointer-events:none;opacity:0;
   }
-  .flash.ok{animation:flashOk .5s ease-out;}
-  .flash.bad{animation:flashBad .5s ease-out;}
-  @keyframes flashOk{
-    0%{opacity:1;box-shadow:inset 0 0 194.4px 43.2px rgba(47,210,123,.55);}
-    100%{opacity:0;box-shadow:inset 0 0 194.4px 43.2px rgba(47,210,123,0);}
+  /* 阴影保持静态，只对 opacity 做动画，避免每帧重绘大面积 box-shadow */
+  .flash.ok{
+    box-shadow:inset 0 0 194.4px 43.2px rgba(47,210,123,.55);
+    animation:flashFade .5s ease-out;
   }
-  @keyframes flashBad{
-    0%{opacity:1;box-shadow:inset 0 0 194.4px 43.2px rgba(255,60,60,.55);}
-    100%{opacity:0;box-shadow:inset 0 0 194.4px 43.2px rgba(255,60,60,0);}
+  .flash.bad{
+    box-shadow:inset 0 0 194.4px 43.2px rgba(255,60,60,.55);
+    animation:flashFade .5s ease-out;
+  }
+  @keyframes flashFade{
+    0%{opacity:1;}
+    100%{opacity:0;}
   }
   .game.shake-game{animation:gameShake .42s;}
   @keyframes gameShake{

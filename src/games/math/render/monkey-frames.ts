@@ -51,19 +51,51 @@ export const HURT_DURATION_MS = durationOf('hurt');
 /** 开心表现总时长：7 × 125ms + 200ms 定格 = 1075ms */
 export const HAPPY_DURATION_MS = durationOf('happy');
 
+const allFrameUrls: string[] = Object.values(FRAME_SEQUENCES).reduce<string[]>(
+  (all, sequence) => all.concat(sequence.frames),
+  [],
+);
+const preloaded = new Set<string>();
+let fullPreloadScheduled = false;
+
+/** 预加载并提前解码当前状态的所有帧，避免切帧时同步解码卡住老电视 */
+function preloadFrames(urls: readonly string[]): void {
+  if (typeof Image === 'undefined') return;
+  for (const url of urls) {
+    if (preloaded.has(url)) continue;
+    preloaded.add(url);
+    const image = new Image();
+    image.decoding = 'async';
+    image.src = url;
+    if (typeof image.decode === 'function') {
+      image.decode().catch(() => {
+        /* 解码失败不影响正常加载 */
+      });
+    }
+  }
+}
+
 /** 单张 <img> 上循环切帧，避免数十个 DOM 图层互相打架 */
 export class MonkeyAnimator {
   private timer = 0;
   private index = 0;
   private state: FaceState | null = null;
 
-  constructor(private readonly img: HTMLImageElement) {}
+  constructor(private readonly img: HTMLImageElement) {
+    img.decoding = 'async';
+    if (!fullPreloadScheduled && typeof window !== 'undefined') {
+      fullPreloadScheduled = true;
+      // 其余状态的帧延后到首屏渲染之后再预载，避免拖慢启动
+      window.setTimeout(() => preloadFrames(allFrameUrls), 400);
+    }
+  }
 
   play(state: FaceState, force = false): void {
     if (!force && state === this.state) return;
     this.stop();
     this.state = state;
     this.index = 0;
+    preloadFrames(FRAME_SEQUENCES[state].frames);
     this.draw();
     this.tick();
   }

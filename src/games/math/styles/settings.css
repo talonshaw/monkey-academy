@@ -28,6 +28,7 @@
     display:flex;align-items:center;justify-content:center;
     padding:54px 76.8px;
     background:rgba(7,28,50,.6);
+    -webkit-backdrop-filter:blur(6px);
     backdrop-filter:blur(6px);
     opacity:0;visibility:hidden;
     transition:opacity .25s,visibility .25s;
@@ -35,7 +36,7 @@
   .settings-page.show{opacity:1;visibility:visible;}
   .settings-card{
     position:relative;
-    width:620px;max-height:950.4px;overflow:auto;
+    width:620px;max-width:100%;max-height:950.4px;overflow:auto;
     background:linear-gradient(180deg,#fffdf4,#ffedc8);
     border:5px solid #fff;border-radius:26px;
     box-shadow:0 9px 0 var(--wood),0 24px 60px rgba(0,0,0,.35);
@@ -84,11 +85,12 @@
     padding:24px;
     background:rgba(18,42,66,.55);
     border-radius:24px;
+    -webkit-backdrop-filter:blur(3px);
     backdrop-filter:blur(3px);
   }
   .confirm-layer[hidden]{display:none;}
   .confirm-card{
-    width:min(520px,100%);
+    width:520px;max-width:100%;
     background:linear-gradient(180deg,#fffdf4,#ffe9bd);
     border:4px solid #fff;border-radius:22px;
     box-shadow:0 8px 0 rgba(150,96,20,.55),0 18px 40px rgba(0,0,0,.3);

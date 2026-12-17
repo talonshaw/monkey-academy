@@ -4,7 +4,7 @@
 
 - 固定 1920×1080 逻辑舞台，等比缩放适配任意窗口比例
 - 纯逻辑与渲染彻底分离，玩法规则全部可单测（当前 79 个用例）
-- 兼容下限做到 Chromium 105（2022-08），产物不做语法降级
+- 兼容下限做到 Chromium 66（适配小米电视 MIUI TV 2.28 实测 WebView 66.0.3359.158）
 - 存档沿用旧版键名（`mathBest` 等），升级不丢进度
 
 ## 快速开始
@@ -133,22 +133,55 @@ gradle assembleRelease     # 需要 JDK 17 + Android SDK 34
 
 壳只做 HTML 做不到的四件事：**D-pad 键值转发、返回键语义、沉浸式全屏、保持屏幕常亮**。
 
+另外壳里按扩展名兜底静态资源 MIME（避免老 Android 把 `.js` 识别成 `text/plain` 导致 ES module 被严格 MIME 检查拦掉），并把 WebView 的 JS 控制台输出打到 logcat：`adb logcat -s MonkeyAcademy`。
+
 一项容易踩的坑：assets 通过 `WebViewAssetLoader` 映射到 `https://appassets.androidplatform.net/`，**不能用 `file://`** —— 后者会让 `<script type="module">` 被 CORS 拦掉，页面直接白屏。
 
-## 兼容下限（Chromium 105）
+## 兼容下限（Chromium 66）
 
-下限是 **Chromium 105（2022-08）**，写死在 `vite.config.ts` 的 `build.target`，产物不做语法降级。Windows 端依赖常青版 WebView2，永远满足；限制只来自 Android TV 自带的系统 WebView —— 内核低于 105 的电视不再支持。
+下限是 **Chromium 66**，对应小米电视 MIUI TV 2.28 自带的系统 WebView（实测 66.0.3359.158），写死在 `vite.config.ts` 的 `build.target` / `cssTarget`。ES2020 语法（`?.`、`??`、逻辑赋值等）由 esbuild 降级；Windows 端 WebView2 始终满足。
 
-因此下面这些能力可以直接用，不需要老写法兜底：
+以下能力在 Chromium 66 已支持，可以直接用：
 
 | 能力 | 起始内核 |
 | --- | --- |
-| `Array.prototype.flat` | 69 |
-| `conic-gradient` | 69 |
-| flex `gap` | 84 |
-| `replaceChildren` | 86 |
-| `inset` 简写 | 87 |
-| `:has()`、容器查询 | 105 |
+| CSS 变量 | 49 |
+| Pointer Events | 55 |
+| CSS Grid、`grid-gap` | 57 |
+| ES Module、`import.meta` | 61 / 64 |
+| `ResizeObserver` | 64 |
+
+以下写法在 Chromium 66 上会直接白屏或布局失效，**不要使用**：
+
+| 能力 | 起始内核 | 替代做法 |
+| --- | --- | --- |
+| 可选链、空值合并 | 80 | 交给 esbuild 按 target 降级即可 |
+| `Array.prototype.flat` | 69 | `reduce` + `concat` |
+| `replaceChildren` | 86 | `textContent = ''` |
+| `Element.getAnimations` / `Animation.finished` | 76 / 84 | 自己保存 `Animation` 句柄 + 定时器 |
+| `conic-gradient` | 69 | 预生成 SVG 背景 |
+| `min()/max()/clamp()` | 79 | 定值 + `max-width` 等 |
+| flex `gap` | 84 | 子项 margin |
+| `inset` 简写 | 87 | 构建期会自动降级，源文件仍可写 |
+| `:has()`、容器查询 | 105 | 避免使用 |
+
+## TV 轻量模式
+
+`createHost` 在 `profile === 'tv'` 时给 `#stage` 挂 `.tv` class，`src/shared/ui/tv-mode.css` 用 `.stage.tv` 覆盖电视端样式；桌面端保持完整动效。同时渲染层按 `profile` 做运行时降级：
+
+| 项 | 桌面端 | TV 端 |
+| --- | --- | --- |
+| 常驻装饰动画（太阳/云/扫光/按钮脉冲/奖励射线/稀有发光/危险脉冲） | 开启 | 关闭（`animation: none`） |
+| 隐藏层的动画（开场页收起后、奖励层未弹出时） | 已按状态门控，不空转 | 同左 |
+| `filter`（drop-shadow / blur / grayscale） | 保留 | 移除；云改为静态位置 |
+| `backdrop-filter` 毛玻璃 | 保留 | 移除，仅保留渐变底色 |
+| 倒计时刷新 | 10Hz，仅变化时写 DOM | 同左；用 `transform: scaleX()`，无 transition |
+| 答对粒子 / 星星 | 34 / 7 | 10 / 3 |
+| 奖励礼花 | 32（稀有）/ 16 | 10 / 6 |
+| 猴子帧素材 | 31 张 256×256 WebP（约 450KB） | 同左；按状态预加载并 `decode()`，`img.decoding = 'async'` |
+| 手柄轮询 | 有手柄才启动 rAF，无手柄不空转 | 同左 |
+
+另外 `E00.webp` 原为 0 字节损坏文件，已用同状态的 `E01.webp` 补回；所有帧统一从 512×512 降采样到 256×256（显示区域最大 250px），总大小从约 1.27MB 降到约 0.45MB。
 
 **真机核对键值**：在电视上打开 `index.html?keys=1`（或壳里改 URL 加 `?keys=1`），屏幕会实时显示每次按键的 `key` / `code` / `keyCode` / 是否 repeat / 映射成了什么动作，以及当前内核版本与 `gap` / `inset` / `:has()` 的支持情况。遥控器键值只能这样读一次，不要靠猜。
 

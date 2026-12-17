@@ -3,7 +3,7 @@ import { FOOD_POOL } from '../core/foods';
 import type { InputProfile } from '@/shared/platform/input';
 
 /**
- * 猴子形象：31 张 512×512 透明帧由 monkey-frames.ts 按状态逐帧切换，
+ * 猴子形象：31 张 256×256 透明帧由 monkey-frames.ts 按状态逐帧切换，
  * 这里只放一张 <img>，状态 class 仍写在 .m-face 上供 CSS 调整姿态。
  */
 const MONKEY_LAYERS =

@@ -11,8 +11,8 @@
         "arena pad"
         "hint hint";
       align-items:stretch;
-      column-gap:52px;
-      row-gap:11.88px;
+      grid-column-gap:52px;
+      grid-row-gap:11.88px;
       max-width:1720px;
     }
     .hud{grid-area:hud;}
