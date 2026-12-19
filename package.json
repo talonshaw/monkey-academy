@@ -15,7 +15,7 @@
     "build:android": "npm run build && npm run sync:android",
     "build:windows": "npm run build && tauri build",
     "dev:windows": "tauri dev",
-    "icons": "tauri icon public/monkey-academy-icon.jpg"
+    "icons": "tauri icon public/monkey-academy-icon.png"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.13.1",
