@@ -45,9 +45,33 @@ export function createGamepadInput({ emit, onConnected }: GamepadInputOptions): 
     activeIndex = null;
   };
 
-  const onConnectedEvent = () => onConnected?.();
+  const hasConnectedPad = (): boolean => {
+    if (typeof navigator.getGamepads !== 'function') return false;
+    const pads = navigator.getGamepads();
+    for (let i = 0; i < pads.length; i++) {
+      if (pads[i]?.connected) return true;
+    }
+    return false;
+  };
+
+  const stopLoop = () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = 0;
+  };
+
+  const schedule = () => {
+    if (!running || rafId) return;
+    rafId = requestAnimationFrame(step);
+  };
+
+  const onConnectedEvent = () => {
+    onConnected?.();
+    schedule();
+  };
   const onDisconnectedEvent = () => {
     resetState();
+    if (hasConnectedPad()) schedule();
+    else stopLoop();
   };
   window.addEventListener('gamepadconnected', onConnectedEvent);
   window.addEventListener('gamepaddisconnected', onDisconnectedEvent);
@@ -71,9 +95,11 @@ export function createGamepadInput({ emit, onConnected }: GamepadInputOptions): 
   };
 
   const step = () => {
+    rafId = 0;
     if (!running) return;
     const pad = pickPad();
-    if (pad) {
+    if (!pad) return; // 没有手柄就停表，等 gamepadconnected 再启动，避免空转占 CPU
+    {
       const now = performance.now();
       const axes = pad.axes ?? [0, 0, 0, 0];
       const ax = Math.abs(axes[0]) > AXIS_DEADZONE ? Math.sign(axes[0]) : 0;
@@ -109,14 +135,14 @@ export function createGamepadInput({ emit, onConnected }: GamepadInputOptions): 
         prevButtons[id] = button.pressed;
       });
     }
-    rafId = requestAnimationFrame(step);
+    schedule();
   };
 
-  rafId = requestAnimationFrame(step);
+  if (hasConnectedPad()) schedule();
 
   return () => {
     running = false;
-    cancelAnimationFrame(rafId);
+    stopLoop();
     window.removeEventListener('gamepadconnected', onConnectedEvent);
     window.removeEventListener('gamepaddisconnected', onDisconnectedEvent);
   };

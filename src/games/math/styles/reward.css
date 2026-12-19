@@ -11,6 +11,7 @@
   .reward-fx::before{
     content:'';position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;
     background:radial-gradient(circle at 50% 44%,rgba(4,20,38,.52),rgba(3,14,30,.88));
+    -webkit-backdrop-filter:blur(3px);
     backdrop-filter:blur(3px);
   }
   .reward-fx.show::before{animation:veilIn .3s ease-out forwards;}
@@ -40,15 +41,16 @@
     background-size:100% 100%;
     -webkit-mask-image:radial-gradient(circle,rgba(0,0,0,1) 14%,rgba(0,0,0,.5) 44%,transparent 72%);
     mask-image:radial-gradient(circle,rgba(0,0,0,1) 14%,rgba(0,0,0,.5) 44%,transparent 72%);
-    animation:raysSpin 9s linear infinite;
   }
+  /* 仅展示中（非飞行态）才跑动画，隐藏层不空转 */
+  .reward-fx.show:not(.flying) .reward-rays{animation:raysSpin 9s linear infinite;}
   @keyframes raysSpin{to{transform:rotate(360deg);}}
   .reward-ring{
     position:absolute;width:330px;height:330px;
     border-radius:50%;
     background:radial-gradient(circle,rgba(255,238,160,.95),rgba(255,196,60,.68) 46%,rgba(255,196,60,0) 72%);
-    animation:ringPulse 1s ease-in-out infinite alternate;
   }
+  .reward-fx.show:not(.flying) .reward-ring{animation:ringPulse 1s ease-in-out infinite alternate;}
   @keyframes ringPulse{from{transform:scale(.92);opacity:.75}to{transform:scale(1.07);opacity:1}}
   .reward-emoji{
     position:relative;line-height:1;font-size:200px;
@@ -72,8 +74,8 @@
       radial-gradient(circle at 50% 44%,rgba(255,196,40,.26),rgba(255,196,40,0) 58%),
       radial-gradient(circle at 50% 44%,rgba(56,28,4,.52),rgba(18,9,2,.93));
   }
-  .reward-fx.rare .reward-title{
-    color:#fff6b8;
+  .reward-fx.rare .reward-title{color:#fff6b8;}
+  .reward-fx.rare.show:not(.flying) .reward-title{
     animation:rareGlow 1.1s ease-in-out infinite alternate;
   }
   @keyframes rareGlow{

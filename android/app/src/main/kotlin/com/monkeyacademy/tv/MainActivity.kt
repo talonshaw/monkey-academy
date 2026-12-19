@@ -3,10 +3,13 @@ package com.monkeyacademy.tv
 import android.annotation.SuppressLint
 import android.app.Activity
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
+import android.webkit.ConsoleMessage
 import android.webkit.JavascriptInterface
+import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
@@ -68,18 +71,18 @@ class MainActivity : Activity() {
                 request: WebResourceRequest,
             ): WebResourceResponse? {
                 val response = loader.shouldInterceptRequest(request.url) ?: return null
-                val mime = mimeTypeFor(request.url.path.orEmpty()) ?: return response
-                if (response.mimeType == mime) return response
                 // 旧版 WebView（Chromium 66）对 ES module 的 MIME 校验更严格，
                 // 资源加载器猜错时按扩展名兜底，否则脚本被拒绝执行只剩蓝屏。
-                return WebResourceResponse(
-                    mime,
-                    response.encoding ?: "utf-8",
-                    response.statusCode,
-                    response.reasonPhrase ?: "OK",
-                    response.responseHeaders ?: emptyMap(),
-                    response.data,
-                )
+                val mime = mimeTypeFor(request.url.path.orEmpty())
+                if (mime != null) response.mimeType = mime
+                return response
+            }
+        }
+        // 电视上没法直接看控制台，JS 报错统一打到 logcat（adb logcat -s MonkeyAcademy）
+        webView.webChromeClient = object : WebChromeClient() {
+            override fun onConsoleMessage(message: ConsoleMessage): Boolean {
+                Log.d("MonkeyAcademy", "[JS] ${message.message()} @ ${message.sourceId()}:${message.lineNumber()}")
+                return true
             }
         }
 

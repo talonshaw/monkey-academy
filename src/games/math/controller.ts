@@ -423,11 +423,16 @@ export function mountMathGame(host: GameHost): GameInstance {
     view.notify('🎮 手柄已连接：A 输入 · B 提交 · X 退格 · RB 图鉴 · Select 设置 · Start 重开', 2400),
   );
 
+  // 倒计时 UI 不需要 60fps：限频到 10Hz，避免每帧写 DOM/样式拖慢电视端
+  let lastTimerPaint = -1;
   const loop = startGameLoop((timestamp) => {
     session.update(timestamp);
     pump();
-    const state = session.state;
-    view.renderTimer(state.timeRemaining, state.timeLimit);
+    if (lastTimerPaint < 0 || timestamp - lastTimerPaint >= 100) {
+      lastTimerPaint = timestamp;
+      const state = session.state;
+      view.renderTimer(state.timeRemaining, state.timeLimit);
+    }
   });
 
   // Android 壳的原生返回键不经过 keydown，由壳调用这里：

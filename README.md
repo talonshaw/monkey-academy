@@ -133,6 +133,8 @@ gradle assembleRelease     # 需要 JDK 17 + Android SDK 34
 
 壳只做 HTML 做不到的四件事：**D-pad 键值转发、返回键语义、沉浸式全屏、保持屏幕常亮**。
 
+壳里按扩展名兜底静态资源 MIME（避免老 Android 把 `.js` 识别成 `text/plain`，导致 ES module 被严格 MIME 检查拦掉），并把 WebView 的 JS 控制台输出打到 logcat：`adb logcat -s MonkeyAcademy`。
+
 一项容易踩的坑：assets 通过 `WebViewAssetLoader` 映射到 `https://appassets.androidplatform.net/`，**不能用 `file://`** —— 后者会让 `<script type="module">` 被 CORS 拦掉，页面直接白屏。
 
 ## 兼容下限（Chromium 66）
@@ -149,8 +151,27 @@ esbuild 会把 JS 语法降到 chrome66，但运行时 API 与 CSS 新特性仍�
 | `min()` / `max()` / `clamp()` | 79 | 固定尺寸 + `max-width` |
 | `conic-gradient` | 69 | 预生成 SVG 背景 |
 | `replaceChildren` | 86 | `textContent = ''` |
-| `getAnimations` / `Animation.finished` | 84 | 持有 `Animation` + `onfinish` |
+| `getAnimations` / `Animation.finished` | 84 | 持有 `Animation` 句柄 + 定时器 |
+| `Animation.onfinish` | 66 支持不完整 | 用 `setTimeout` 对齐动画时长 |
 | Android JS MIME 校验 | — | 壳按扩展名兜底 `text/javascript` |
+
+## TV 轻量模式
+
+`createHost` 在 `profile === 'tv'` 时给 `#stage` 挂 `.tv`，由 `src/shared/ui/tv-mode.css` 覆盖电视端样式；桌面端保持完整动效。渲染层同时按 `profile` 做运行时降级：
+
+| 项 | 桌面端 | TV 端 |
+| --- | --- | --- |
+| 常驻装饰动画（太阳/云/扫光/按钮脉冲/奖励射线/稀有发光/危险脉冲） | 开启 | 关闭 |
+| 隐藏层动画（开场页收起后、奖励层未弹出） | 按状态门控，不空转 | 同左 |
+| `filter`（drop-shadow / blur / grayscale） | 保留 | 移除；云改为静态位置 |
+| `backdrop-filter` 毛玻璃 | 保留 | 移除，只留渐变底色 |
+| 倒计时刷新 | 10Hz，仅在文字/进度/档位变化时写 DOM；`transform: scaleX()` | 同左，且去掉 transition |
+| 答对粒子 / 星星 | 34 / 7 | 10 / 3 |
+| 奖励礼花 | 32（稀有）/ 16 | 10 / 6 |
+| 猴子帧 | 31 张 256×256 WebP（约 450KB），按状态预加载并 `decode()` | 同左 |
+| 手柄轮询 | 无手柄时不启动 rAF，插入手柄后再启动 | 同左 |
+
+另外 `E00.webp` 原为 0 字节损坏文件，已用同状态的 `E01.webp` 补回；所有帧从 512×512 统一降采样到 256×256（显示区域最大 250px），总量约 1.27MB → 0.45MB。
 
 **真机核对键值**：在电视上打开 `index.html?keys=1`（或壳里改 URL 加 `?keys=1`），屏幕会实时显示每次按键的 `key` / `code` / `keyCode` / 是否 repeat / 映射成了什么动作，以及当前内核版本与 `gap` / `inset` / `:has()` 的支持情况。遥控器键值只能这样读一次，不要靠猜。
 

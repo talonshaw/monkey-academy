@@ -33,6 +33,9 @@ export function createHost(
     onGamepadConnected: () => padHandlers.forEach((handler) => handler()),
   });
 
+  // TV 轻量样式入口：关掉持续动画/滤镜、减少特效，桌面端保持完整表现
+  root.classList.toggle('tv', input.profile === 'tv');
+
   const unlockAudio = () => {
     audio.unlock();
     window.removeEventListener('pointerdown', unlockAudio);

@@ -5,5 +5,7 @@
 /* 组件的样式随组件放在 shared/ui/ 下，此处只负责定死层叠顺序 */
 @import '../ui/scene.css';
 @import '../ui/effects.css';
-/* 舞台尺寸与安全边距最后导入：靠 .stage 前缀的更高权重覆盖各游戏样式 */
+/* 舞台尺寸与安全边距：靠 .stage 前缀的更高权重覆盖各游戏样式 */
 @import '../ui/stage.css';
+/* TV 轻量模式覆盖：.stage.tv 前缀权重更高，只作用于电视端 */
+@import '../ui/tv-mode.css';

@@ -70,8 +70,16 @@
   }
   .timer-fill{
     height:100%;width:100%;border-radius:999px;
-    transition:width .1s linear;
+    transform-origin:left center;transform:scaleX(1);
+    transition:transform .1s linear;
+    background:linear-gradient(180deg,hsl(120,95%,72%),hsl(120,85%,50%));
     box-shadow:inset 0 3px 6px rgba(255,255,255,.35);
+  }
+  .timer-bar.warn .timer-fill{
+    background:linear-gradient(180deg,hsl(35,95%,72%),hsl(35,85%,50%));
+  }
+  .timer-bar.danger .timer-fill{
+    background:linear-gradient(180deg,hsl(0,95%,72%),hsl(0,85%,50%));
   }
   .timer-bar.danger{animation:dangerPulse .55s ease-in-out infinite;}
   @keyframes dangerPulse{
