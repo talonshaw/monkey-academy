@@ -14,9 +14,9 @@
   "categories": ["education", "games", "kids"],
   "icons": [
     {
-      "src": "./monkey-academy-icon.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
+      "src": "./monkey-academy-icon.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
