@@ -1,4 +1,6 @@
-/* 全局样式入口：设计变量 → 共享组件（场景 / 特效）→ 舞台 */
+/* 全局样式入口：设计变量 → 共享组件（场景 / 特效）→ 舞台
+   兼容基线：Chromium 66 —— 以 vite.config.ts 的 build.target / cssTarget 为准，
+   新增 CSS 前先对照 README「兼容下限（Chromium 66）」一节的替代写法 */
 @import './tokens.css';
 /* 组件的样式随组件放在 shared/ui/ 下，此处只负责定死层叠顺序 */
 @import '../ui/scene.css';

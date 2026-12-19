@@ -1,4 +1,6 @@
-/* 全屏奖励动画 */
+/* 全屏奖励动画
+   兼容基线 Chromium 66：inset 简写（Chrome 87）不可用，铺满层写 top/right/bottom/left；
+   放射条纹用预生成 SVG（conic-gradient 需 Chrome 69），遮罩保留 -webkit- 前缀 */
   /* ================== 全屏奖励动画 ================== */
   .reward-fx{
     position:fixed;top:0;right:0;bottom:0;left:0;z-index:46;overflow:hidden;
@@ -31,6 +33,7 @@
   .reward-rays{
     position:absolute;width:620px;height:620px;
     border-radius:50%;opacity:0;pointer-events:none;
+    /* 预生成 SVG 条纹：Chromium 66 不支持 conic-gradient */
     background-image:url('./reward-rays.svg');
     background-position:center;
     background-repeat:no-repeat;

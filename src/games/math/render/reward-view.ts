@@ -27,6 +27,7 @@ export class RewardView {
   private hooks: RewardHooks | null = null;
   private payload: RewardPayload | null = null;
   private landed = false;
+  /** 自己持有的飞行动画。兼容 Chromium 66：没有 getAnimations()，只能记录实例手动取消 */
   private flight: Animation | null = null;
 
   constructor(
@@ -113,13 +114,14 @@ export class RewardView {
     window.clearTimeout(this.endTimer);
     this.endTimer = window.setTimeout(() => this.end(), 980);
     this.flight = animation;
-    // Chromium 66 没有 Animation.finished，用 onfinish 回调
+    // 兼容 Chromium 66：Animation.finished（Chrome 84 起才有）不可用，改挂 onfinish 回调
     animation.onfinish = () => {
       if (this.active) this.land();
     };
   }
 
-  /** 取消自身持有的 WAAPI 动画；旧版 WebView 没有 getAnimations()，按能力降级 */
+  /** 取消自身持有的 WAAPI 动画。
+   *  兼容 Chromium 66：getAnimations() 需 Chrome 84，老内核靠能力探测跳过。 */
   private stopAnimations(): void {
     if (this.flight) {
       this.flight.onfinish = null;

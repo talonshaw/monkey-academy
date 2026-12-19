@@ -7,7 +7,8 @@ export const KEYPAD_ROWS: ReadonlyArray<ReadonlyArray<string>> = [
   ['0'],
 ];
 
-/** 小键盘展开为一维焦点序列（行列几何见 moveFocus） */
+/** 小键盘展开为一维焦点序列（行列几何见 moveFocus）
+ *  兼容 Chromium 66：不用 Array.prototype.flat（Chrome 69 起才有），改用 reduce + concat。 */
 export const KEYPAD_KEYS: ReadonlyArray<string> = KEYPAD_ROWS.reduce<string[]>(
   (keys, row) => keys.concat(row),
   [],

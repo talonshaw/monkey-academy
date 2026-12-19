@@ -1,4 +1,6 @@
-/* 背景场景：天空 / 太阳 / 云 / 山 / 草地 */
+/* 背景场景：天空 / 太阳 / 云 / 山 / 草地
+   兼容基线 Chromium 66：不用 inset 简写（Chrome 87），一律写 top/right/bottom/left；
+   太阳光晕条纹用预生成 SVG 代替 conic-gradient（Chrome 69），老内核解析失败会整条声明失效 */
   /* ================= 场景 ================= */
   .scene{position:fixed;top:0;right:0;bottom:0;left:0;z-index:0;overflow:hidden;pointer-events:none;}
   .sky{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,#2ea8e8 0%,#7fd8ff 42%,#c9f3ff 68%,#f0fdff 100%);}

@@ -1,5 +1,6 @@
 /* 设置页（食物图鉴见 collection.css） */
   /* ================= 设置页 ================= */
+  /* 兼容基线 Chromium 66：弹层定位不用 inset（Chrome 87），宽度用 max-width 代替 min()（Chrome 79） */
   .btn-settings{
     border:0;cursor:pointer;font-family:inherit;font-weight:900;
     font-size:20px;color:#2c4056;

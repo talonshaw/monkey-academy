@@ -19,6 +19,8 @@ export function initStage(): void {
   apply();
   window.addEventListener('resize', apply);
   window.addEventListener('orientationchange', apply);
+  // 兼容 Chromium 66：resize / orientationchange 已覆盖缩放；ResizeObserver（Chrome 64+）
+  // 只作补充，老 WebView 缺失时直接跳过，不影响首屏。
   if (typeof ResizeObserver !== 'undefined') {
     new ResizeObserver(apply).observe(document.documentElement);
   }

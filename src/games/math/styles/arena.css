@@ -2,7 +2,7 @@
   .ground{
     width:100%;
     display:flex;align-items:center;justify-content:center;
-    
+    /* 兼容基线 Chromium 66：flex 容器不用 gap（Chrome 84），子元素间距走 margin */
     padding:0 57.6px;}
   .ground > * + *{margin-left:24px;}
   .monkey-area{

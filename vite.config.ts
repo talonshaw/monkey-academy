@@ -20,8 +20,11 @@ export default defineConfig({
     ],
   },
   build: {
-    // 兼容下限取 Chromium 66（小米电视 MIUI TV 2.28 的系统 WebView）：
-    // 语法由 esbuild 降级，CSS 侧避免 flex gap / inset / min() / conic-gradient 等新特性。
+    // 兼容基线：Chromium 66（2018-04，小米电视 MIUI TV 2.28 的系统 WebView）。
+    // esbuild 只降级 JS 语法，运行时 API 与 CSS 新特性必须手工规避，清单：
+    //   Array.flat(69) / conic-gradient(69) / min()·clamp()(79) / flex gap(84)
+    //   getAnimations(84) / Animation.finished(84) / replaceChildren(86) / inset(87)
+    // 改代码前对照 README「兼容下限（Chromium 66）」一节的替代写法，不要直接写新特性。
     target: ['chrome66'],
     cssTarget: ['chrome66'],
     outDir: 'dist',

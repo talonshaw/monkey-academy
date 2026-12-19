@@ -1,4 +1,5 @@
-/* 特效层与提示条 */
+/* 特效层与提示条
+   兼容基线 Chromium 66：铺满层不用 inset（Chrome 87），写 top/right/bottom/left */
   /* ================= 特效层 ================= */
   /* 特效层位于舞台坐标系内：舞台自身 position:relative，
      用 absolute 而不是 fixed，避免「fixed 被祖先 transform 改成舞台坐标」的隐式行为 */

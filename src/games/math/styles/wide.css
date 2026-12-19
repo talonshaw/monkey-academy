@@ -1,5 +1,6 @@
 /* 宽屏双栏：舞台逻辑分辨率固定为 1920×1080，双栏布局始终生效。
-   选择器与基础样式同权重，靠本文件在后导入覆盖。 */
+   选择器与基础样式同权重，靠本文件在后导入覆盖。
+   兼容基线 Chromium 66：栅格间距用 grid-column-gap / grid-row-gap（gap 简写需 Chrome 84）。 */
 .game{
       display:grid;
       grid-template-columns:minmax(0,1fr) minmax(340px,540px);

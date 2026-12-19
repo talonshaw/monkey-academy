@@ -16,6 +16,11 @@ function chromiumVersion(ua: string): string {
   return wv ? '未知（wv 内核）' : '非 Chromium';
 }
 
+/**
+ * 按键探针样式。
+ * 兼容基线 Chromium 66：定位不用 inset（Chrome 87），flex 子项间距不用 gap（Chrome 84），
+ * 改用 top/right/bottom/left 与相邻兄弟 margin —— 探针本身也要能在老电视上打开。
+ */
 const PROBE_CSS = `
 .kp{
   position:fixed;z-index:9999;top:0;right:0;bottom:0;left:0;

@@ -1,4 +1,5 @@
-/* 食物图鉴（独立页）：26 种按 7 列铺满，格子与图标都放大 */
+/* 食物图鉴（独立页）：26 种按 7 列铺满，格子与图标都放大
+   兼容基线 Chromium 66：宽度用 max-width 代替 min()（Chrome 79），栅格间距用 grid-gap */
   .collection-card{width:1180px;max-width:100%;}
   .col-count{font-size:.55em;font-weight:900;color:#8a99ad;margin-left:.7em;}
   .col-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));grid-gap:18px 20px;}

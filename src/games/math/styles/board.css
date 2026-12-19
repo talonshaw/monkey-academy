@@ -18,6 +18,7 @@
     transform:rotate(-.6deg);
     overflow:hidden;
   }
+  /* 兼容基线 Chromium 66：高光铺满层不用 inset（Chrome 87），写四边偏移 */
   .qboard::after{
     content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;pointer-events:none;
     background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.75) 46%,transparent 60%);
