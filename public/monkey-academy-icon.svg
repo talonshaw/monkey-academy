@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="bg" cx="42%" cy="36%" r="78%">
+      <stop offset="0%" stop-color="#46cdfa"/>
+      <stop offset="62%" stop-color="#34c3f6"/>
+      <stop offset="100%" stop-color="#27b2eb"/>
+    </radialGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bd8b65"/>
+      <stop offset="100%" stop-color="#ad7f5c"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f3d0b5"/>
+      <stop offset="100%" stop-color="#edc5a7"/>
+    </linearGradient>
+    <linearGradient id="banana" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbdc2d"/>
+      <stop offset="100%" stop-color="#f4cd1a"/>
+    </linearGradient>
+    <clipPath id="tile">
+      <rect x="0" y="0" width="1024" height="1024" rx="162" ry="162"/>
+    </clipPath>
+  </defs>
+
+  <!-- 蓝色圆角底板 -->
+  <rect id="bg-tile" x="0" y="0" width="1024" height="1024" rx="162" ry="162" fill="url(#bg)"/>
+
+  <g id="artwork">
+  <!-- 耳朵 -->
+  <g>
+    <circle cx="228" cy="476" r="101" fill="url(#fur)" stroke="#1d1613" stroke-width="16"/>
+    <circle cx="238" cy="484" r="58" fill="url(#skin)" stroke="#1d1613" stroke-width="9"/>
+    <circle cx="798" cy="476" r="101" fill="url(#fur)" stroke="#1d1613" stroke-width="16"/>
+    <circle cx="790" cy="484" r="58" fill="url(#skin)" stroke="#1d1613" stroke-width="9"/>
+  </g>
+
+  <!-- 头部 -->
+  <ellipse cx="528" cy="518" rx="276" ry="274" fill="url(#fur)" stroke="#1d1613" stroke-width="16"/>
+
+  <!-- 浅色脸部 -->
+  <path d="M 523 436
+           C 498 393 458 365 412 365
+           C 340 365 294 422 294 492
+           C 294 532 299 560 293 600
+           C 284 675 342 753 462 772
+           C 505 780 548 780 590 772
+           C 696 752 762 675 753 600
+           C 745 560 752 530 752 492
+           C 752 422 706 365 634 365
+           C 588 365 548 391 523 436 Z"
+        fill="url(#skin)" stroke="#1d1613" stroke-width="14" stroke-linejoin="round"/>
+
+  <!-- 鼻梁弧线 -->
+  <path d="M 458 554 Q 522 516 586 554" fill="none" stroke="#2b2622" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- 微笑 -->
+  <path d="M 448 704 C 512 750 602 748 656 704 C 674 688 686 674 692 660"
+        fill="none" stroke="#17110e" stroke-width="17" stroke-linecap="round"/>
+  <path d="M 675 645 L 704 674" fill="none" stroke="#17110e" stroke-width="16" stroke-linecap="round"/>
+
+  <!-- 鼻孔 -->
+  <path d="M 493 582 L 515 601" fill="none" stroke="#17110e" stroke-width="17" stroke-linecap="round"/>
+  <path d="M 557 582 L 536 600" fill="none" stroke="#17110e" stroke-width="17" stroke-linecap="round"/>
+
+  <!-- 眼睛 -->
+  <g>
+    <circle cx="429" cy="506" r="58" fill="#fbfbfb" stroke="#2b2724" stroke-width="14"/>
+    <ellipse cx="439" cy="515" rx="31" ry="34" fill="#080706"/>
+    <circle cx="431" cy="495" r="11" fill="#ffffff"/>
+
+    <circle cx="615" cy="506" r="58" fill="#fbfbfb" stroke="#2b2724" stroke-width="14"/>
+    <ellipse cx="601" cy="512" rx="31" ry="34" fill="#080706"/>
+    <circle cx="592" cy="491" r="11" fill="#ffffff"/>
+  </g>
+
+  <!-- 香蕉 -->
+  <g>
+    <path d="M 146 468
+             C 117 512 103 570 114 626
+             C 127 704 206 776 322 790
+             C 382 797 430 776 456 748
+             L 472 710
+             C 455 695 430 687 400 675
+             C 336 650 252 586 198 505
+             C 189 491 182 479 179 468 Z"
+          fill="url(#banana)" stroke="#1d1613" stroke-width="16" stroke-linejoin="round"/>
+    <!-- 香蕉柄 -->
+    <ellipse cx="160" cy="450" rx="30" ry="17" fill="#b46f2e" stroke="#1d1613" stroke-width="14"
+             transform="rotate(-6 160 450)"/>
+    <!-- 香蕉尖 -->
+    <rect x="446" y="698" width="30" height="54" rx="12" fill="#b46f2e" stroke="#1d1613" stroke-width="14"
+          transform="rotate(8 461 725)"/>
+  </g>
+
+  <!-- 手 -->
+  <g>
+    <path d="M 148 772
+             C 122 750 118 706 130 676
+             C 140 652 160 640 182 640
+             C 200 640 212 650 214 664
+             C 220 640 244 634 258 646
+             C 272 656 276 668 276 678
+             C 288 668 306 676 306 696
+             C 308 716 304 742 290 760
+             C 268 784 178 792 148 772 Z"
+          fill="url(#skin)" stroke="#1d1613" stroke-width="17" stroke-linejoin="round"/>
+    <path d="M 214 664 C 216 686 206 700 192 702" fill="none" stroke="#1d1613" stroke-width="15" stroke-linecap="round"/>
+    <path d="M 276 678 C 274 696 264 708 248 712" fill="none" stroke="#1d1613" stroke-width="15" stroke-linecap="round"/>
+  </g>
+  </g>
+</svg>
