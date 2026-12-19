@@ -1,13 +1,13 @@
 /* 全屏奖励动画 */
   /* ================== 全屏奖励动画 ================== */
   .reward-fx{
-    position:fixed;inset:0;z-index:46;overflow:hidden;
+    position:fixed;top:0;right:0;bottom:0;left:0;z-index:46;overflow:hidden;
     display:flex;align-items:center;justify-content:center;
     visibility:hidden;pointer-events:none;
   }
   .reward-fx.show{visibility:visible;pointer-events:auto;cursor:pointer;}
   .reward-fx::before{
-    content:'';position:absolute;inset:0;opacity:0;
+    content:'';position:absolute;top:0;right:0;bottom:0;left:0;opacity:0;
     background:radial-gradient(circle at 50% 44%,rgba(4,20,38,.52),rgba(3,14,30,.88));
     backdrop-filter:blur(3px);
   }
@@ -31,7 +31,10 @@
   .reward-rays{
     position:absolute;width:620px;height:620px;
     border-radius:50%;opacity:0;pointer-events:none;
-    background:repeating-conic-gradient(from 0deg,rgba(255,214,61,.55) 0deg 6deg,rgba(255,214,61,0) 6deg 22deg);
+    background-image:url('./reward-rays.svg');
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:100% 100%;
     -webkit-mask-image:radial-gradient(circle,rgba(0,0,0,1) 14%,rgba(0,0,0,.5) 44%,transparent 72%);
     mask-image:radial-gradient(circle,rgba(0,0,0,1) 14%,rgba(0,0,0,.5) 44%,transparent 72%);
     animation:raysSpin 9s linear infinite;

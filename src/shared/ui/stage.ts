@@ -19,7 +19,9 @@ export function initStage(): void {
   apply();
   window.addEventListener('resize', apply);
   window.addEventListener('orientationchange', apply);
-  new ResizeObserver(apply).observe(document.documentElement);
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(apply).observe(document.documentElement);
+  }
 }
 
 export function getScale(): number {

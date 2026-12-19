@@ -4,7 +4,7 @@
 
 - 固定 1920×1080 逻辑舞台，等比缩放适配任意窗口比例
 - 纯逻辑与渲染彻底分离，玩法规则全部可单测（当前 79 个用例）
-- 兼容下限做到 Chromium 105（2022-08），产物不做语法降级
+- 兼容下限做到 Chromium 66（2018-04），构建按 `chrome66` 降级语法与 CSS
 - 存档沿用旧版键名（`mathBest` 等），升级不丢进度
 
 ## 快速开始
@@ -135,20 +135,22 @@ gradle assembleRelease     # 需要 JDK 17 + Android SDK 34
 
 一项容易踩的坑：assets 通过 `WebViewAssetLoader` 映射到 `https://appassets.androidplatform.net/`，**不能用 `file://`** —— 后者会让 `<script type="module">` 被 CORS 拦掉，页面直接白屏。
 
-## 兼容下限（Chromium 105）
+## 兼容下限（Chromium 66）
 
-下限是 **Chromium 105（2022-08）**，写死在 `vite.config.ts` 的 `build.target`，产物不做语法降级。Windows 端依赖常青版 WebView2，永远满足；限制只来自 Android TV 自带的系统 WebView —— 内核低于 105 的电视不再支持。
+下限是 **Chromium 66（2018-04，小米电视 MIUI TV 2.28 的系统 WebView）**，写死在 `vite.config.ts` 的 `build.target` 与 `cssTarget`。Windows 端依赖常青版 WebView2，永远满足；限制只来自 Android TV 自带的系统 WebView。
 
-因此下面这些能力可以直接用，不需要老写法兜底：
+esbuild 会把 JS 语法降到 chrome66，但运行时 API 与 CSS 新特性仍需自己规避：
 
-| 能力 | 起始内核 |
-| --- | --- |
-| `Array.prototype.flat` | 69 |
-| `conic-gradient` | 69 |
-| flex `gap` | 84 |
-| `replaceChildren` | 86 |
-| `inset` 简写 | 87 |
-| `:has()`、容器查询 | 105 |
+| 能力 | 起始内核 | 本项目的替代写法 |
+| --- | --- | --- |
+| `Array.prototype.flat` | 69 | `reduce` + `concat` |
+| flex `gap` | 84 | 子元素 `margin`（grid 用 `grid-gap`） |
+| `inset` 简写 | 87 | `top/right/bottom/left` |
+| `min()` / `max()` / `clamp()` | 79 | 固定尺寸 + `max-width` |
+| `conic-gradient` | 69 | 预生成 SVG 背景 |
+| `replaceChildren` | 86 | `textContent = ''` |
+| `getAnimations` / `Animation.finished` | 84 | 持有 `Animation` + `onfinish` |
+| Android JS MIME 校验 | — | 壳按扩展名兜底 `text/javascript` |
 
 **真机核对键值**：在电视上打开 `index.html?keys=1`（或壳里改 URL 加 `?keys=1`），屏幕会实时显示每次按键的 `key` / `code` / `keyCode` / 是否 repeat / 映射成了什么动作，以及当前内核版本与 `gap` / `inset` / `:has()` 的支持情况。遥控器键值只能这样读一次，不要靠猜。
 

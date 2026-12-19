@@ -8,7 +8,10 @@ export const KEYPAD_ROWS: ReadonlyArray<ReadonlyArray<string>> = [
 ];
 
 /** 小键盘展开为一维焦点序列（行列几何见 moveFocus） */
-export const KEYPAD_KEYS: ReadonlyArray<string> = KEYPAD_ROWS.flat();
+export const KEYPAD_KEYS: ReadonlyArray<string> = KEYPAD_ROWS.reduce<string[]>(
+  (keys, row) => keys.concat(row),
+  [],
+);
 
 /** 默认停在 5（小键盘中心） */
 export const DEFAULT_FOCUS = 4;

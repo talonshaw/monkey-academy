@@ -45,7 +45,8 @@ class MainActivity : Activity() {
                 displayZoomControls = false
                 allowFileAccess = false
                 allowContentAccess = false
-                cacheMode = WebSettings.LOAD_DEFAULT
+                // 本地 assets 不缓存，避免升级后仍加载旧版 index.html 引用的旧哈希脚本
+                cacheMode = WebSettings.LOAD_NO_CACHE
             }
             isFocusable = true
             isFocusableInTouchMode = true
@@ -65,7 +66,21 @@ class MainActivity : Activity() {
             override fun shouldInterceptRequest(
                 view: WebView,
                 request: WebResourceRequest,
-            ): WebResourceResponse? = loader.shouldInterceptRequest(request.url)
+            ): WebResourceResponse? {
+                val response = loader.shouldInterceptRequest(request.url) ?: return null
+                val mime = mimeTypeFor(request.url.path.orEmpty()) ?: return response
+                if (response.mimeType == mime) return response
+                // 旧版 WebView（Chromium 66）对 ES module 的 MIME 校验更严格，
+                // 资源加载器猜错时按扩展名兜底，否则脚本被拒绝执行只剩蓝屏。
+                return WebResourceResponse(
+                    mime,
+                    response.encoding ?: "utf-8",
+                    response.statusCode,
+                    response.reasonPhrase ?: "OK",
+                    response.responseHeaders ?: emptyMap(),
+                    response.data,
+                )
+            }
         }
 
         // 前端 window.AndroidShell.exit() → 关闭 App（见 src/shared/platform/shell.ts）
@@ -74,6 +89,26 @@ class MainActivity : Activity() {
         setContentView(webView)
         // ?profile=tv 强制电视按键映射，不依赖 UA 里是否写了 Android TV
         webView.loadUrl("https://appassets.androidplatform.net/assets/www/index.html?profile=tv")
+    }
+
+    private fun mimeTypeFor(path: String): String? {
+        val ext = path.substringAfterLast('.', "").lowercase()
+        return when (ext) {
+            "html", "htm" -> "text/html"
+            "js", "mjs" -> "text/javascript"
+            "css" -> "text/css"
+            "json", "webmanifest" -> "application/json"
+            "webp" -> "image/webp"
+            "png" -> "image/png"
+            "jpg", "jpeg" -> "image/jpeg"
+            "svg" -> "image/svg+xml"
+            "ico" -> "image/x-icon"
+            "woff2" -> "font/woff2"
+            "mp3" -> "audio/mpeg"
+            "ogg" -> "audio/ogg"
+            "wav" -> "audio/wav"
+            else -> null
+        }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {

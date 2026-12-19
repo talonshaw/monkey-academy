@@ -31,10 +31,11 @@ const PROBE_CSS = `
 .kp .no{color:#ff6b6b;font-weight:700;}
 .kp .hits{margin-top:6px;}
 .kp .hit{
-  display:flex;flex-wrap:wrap;gap:0 18px;align-items:baseline;
+  display:flex;flex-wrap:wrap;align-items:baseline;
   padding:9px 14px;margin-bottom:7px;border-radius:10px;
   background:rgba(255,255,255,.07);border-left:4px solid #7fd8ff;
 }
+.kp .hit > * + *{margin-left:18px;}
 .kp .hit b{color:#ffe14d;font-size:20px;}
 .kp .hit.miss{border-left-color:#ff6b6b;opacity:.75;}
 .kp .hit.hold{border-left-color:#ff9a3d;}

@@ -10,7 +10,7 @@
     width:194.4px;height:194.4px;
     transform:translateY(-14.04px);   /* 整体略上移，与食物/圈更协调 */
   }
-  .bob{position:absolute;inset:0;}
+  .bob{position:absolute;top:0;right:0;bottom:0;left:0;}
   .m-shadow{
     position:absolute;left:50%;bottom:1%;transform:translateX(-50%);
     width:72%;height:11%;border-radius:50%;
@@ -24,7 +24,7 @@
   }
   /* 31 张 512×512 透明帧由 JS 逐帧切换 src，CSS 不再叠加位移动画 */
   .m-img{
-    position:absolute;inset:0;width:100%;height:100%;
+    position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;
     pointer-events:none;user-select:none;
     image-rendering:auto;
     transition:transform .18s ease-out;

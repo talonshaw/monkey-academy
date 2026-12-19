@@ -1,7 +1,7 @@
 /* 背景场景：天空 / 太阳 / 云 / 山 / 草地 */
   /* ================= 场景 ================= */
-  .scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;}
-  .sky{position:absolute;inset:0;background:linear-gradient(180deg,#2ea8e8 0%,#7fd8ff 42%,#c9f3ff 68%,#f0fdff 100%);}
+  .scene{position:fixed;top:0;right:0;bottom:0;left:0;z-index:0;overflow:hidden;pointer-events:none;}
+  .sky{position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,#2ea8e8 0%,#7fd8ff 42%,#c9f3ff 68%,#f0fdff 100%);}
   .sun{
     position:absolute;top:5%;right:9%;width:172.8px;height:172.8px;border-radius:50%;
     background:radial-gradient(circle at 35% 32%,#fffbe0,#ffe14d 55%,#ffb400);
@@ -9,8 +9,12 @@
     animation:sunPulse 6s ease-in-out infinite;
   }
   .sun::before{
-    content:"";position:absolute;inset:-55%;border-radius:50%;z-index:-1;
-    background:repeating-conic-gradient(rgba(255,246,190,.30) 0deg 7deg,transparent 7deg 22deg);
+    content:"";position:absolute;top:-55%;right:-55%;bottom:-55%;left:-55%;
+    border-radius:50%;z-index:-1;
+    background-image:url('./sun-rays.svg');
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:100% 100%;
     animation:spin 48s linear infinite;
   }
   @keyframes spin{to{transform:rotate(360deg);}}

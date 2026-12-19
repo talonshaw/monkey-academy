@@ -24,7 +24,7 @@
   .btn-collection:active{transform:translateY(4px);box-shadow:0 1px 0 #1e7f3e;}
 
   .settings-page{
-    position:fixed;inset:0;z-index:45;
+    position:fixed;top:0;right:0;bottom:0;left:0;z-index:45;
     display:flex;align-items:center;justify-content:center;
     padding:54px 76.8px;
     background:rgba(7,28,50,.6);
@@ -79,7 +79,7 @@
   }
   .clear-records:active{transform:translateY(3px);box-shadow:0 1px 0 #c98a1e;}
   .confirm-layer{
-    position:absolute;inset:0;z-index:3;
+    position:absolute;top:0;right:0;bottom:0;left:0;z-index:3;
     display:flex;align-items:center;justify-content:center;
     padding:24px;
     background:rgba(18,42,66,.55);
@@ -88,7 +88,7 @@
   }
   .confirm-layer[hidden]{display:none;}
   .confirm-card{
-    width:min(520px,100%);
+    width:520px;max-width:100%;
     background:linear-gradient(180deg,#fffdf4,#ffe9bd);
     border:4px solid #fff;border-radius:22px;
     box-shadow:0 8px 0 rgba(150,96,20,.55),0 18px 40px rgba(0,0,0,.3);

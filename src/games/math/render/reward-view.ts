@@ -27,6 +27,7 @@ export class RewardView {
   private hooks: RewardHooks | null = null;
   private payload: RewardPayload | null = null;
   private landed = false;
+  private flight: Animation | null = null;
 
   constructor(
     private readonly root: HTMLElement,
@@ -55,7 +56,7 @@ export class RewardView {
     this.subEl.textContent = payload.sub;
     this.root.classList.toggle('rare', payload.gold);
     this.root.classList.remove('flying');
-    this.emojiEl.getAnimations().forEach((a) => a.cancel());
+    this.stopAnimations();
     this.root.classList.add('show');
 
     this.confetti(payload.gold);
@@ -82,7 +83,7 @@ export class RewardView {
     window.clearTimeout(this.endTimer);
     window.clearTimeout(this.flyTimer);
     this.root.classList.remove('show', 'rare', 'flying');
-    this.emojiEl.getAnimations().forEach((a) => a.cancel());
+    this.stopAnimations();
     this.hooks = null;
     this.payload = null;
   }
@@ -99,7 +100,7 @@ export class RewardView {
     const scale = Math.max(0.16, Math.min(1, target.height / origin.height));
 
     this.root.classList.add('flying');
-    this.emojiEl.getAnimations().forEach((a) => a.cancel());
+    this.stopAnimations();
     const animation = this.emojiEl.animate(
       [
         { transform: 'translate(0,0) scale(1)', opacity: 1 },
@@ -111,13 +112,24 @@ export class RewardView {
     // 关闭时机跟随飞行结束，避免计时抖动把轨迹截断
     window.clearTimeout(this.endTimer);
     this.endTimer = window.setTimeout(() => this.end(), 980);
-    animation.finished
-      .then(() => {
-        if (this.active) this.land();
-      })
-      .catch(() => {
-        /* 动画被取消时忽略 */
-      });
+    this.flight = animation;
+    // Chromium 66 没有 Animation.finished，用 onfinish 回调
+    animation.onfinish = () => {
+      if (this.active) this.land();
+    };
+  }
+
+  /** 取消自身持有的 WAAPI 动画；旧版 WebView 没有 getAnimations()，按能力降级 */
+  private stopAnimations(): void {
+    if (this.flight) {
+      this.flight.onfinish = null;
+      this.flight.cancel();
+      this.flight = null;
+    }
+    const el = this.emojiEl as HTMLElement & { getAnimations?: () => Animation[] };
+    if (typeof el.getAnimations === 'function') {
+      el.getAnimations().forEach((a) => a.cancel());
+    }
   }
 
   /** 食物位此刻是空的，用临时占位元素量出落点 */
@@ -150,7 +162,7 @@ export class RewardView {
     window.clearTimeout(this.endTimer);
     window.clearTimeout(this.flyTimer);
     this.root.classList.remove('show', 'rare', 'flying');
-    this.emojiEl.getAnimations().forEach((a) => a.cancel());
+    this.stopAnimations();
     this.land();
     const done = this.hooks?.onDone;
     this.hooks = null;
